@@ -1,0 +1,9 @@
+---
+interface Props { x: number; s?: number; kind?: 'neem' | 'palm' | 'lamp' }
+const { x, s = 1, kind = 'neem' } = Astro.props;
+---
+<g transform={`translate(${x} 0) scale(${s})`} stroke="var(--ink)" stroke-width={6 / s} stroke-linejoin="round" stroke-linecap="round">
+  {kind === 'neem' && <g><path d="M-9 0c4-40 4-80 0-120h22c-6 40-4 80 2 120z" fill="#8A5230" /><path d="M-70-118c-30-8-32-52-2-60-12-34 28-62 54-42 16-36 74-28 78 10 34 0 44 46 14 60 6 34-40 48-62 26-22 26-74 30-82 6Z" fill="var(--leaf)" /><path d="M-46-150c4-12 14-18 24-18M10-190c10-4 20-2 26 6M20-136c8 0 16-4 20-12" fill="none" stroke="#7CC48F" stroke-width="7" /></g>}
+  {kind === 'palm' && <g><path d="M-8 0c10-70 8-140-6-210h18c14 70 14 140 8 210z" fill="#A5673A" /><g fill="var(--leaf)"><path d="M-6-212c-40-30-84-20-100 14 34-14 66-14 100-14Z" /><path d="M-4-214c-24-44-66-54-94-34 38 2 70 16 94 34Z" /><path d="M0-212c40-30 84-20 100 14-34-14-66-14-100-14Z" /><path d="M-2-214c24-44 66-54 94-34-38 2-70 16-94 34Z" /></g><circle cx="-10" cy="-202" r="9" fill="#8A5230" /><circle cx="10" cy="-200" r="9" fill="#8A5230" /></g>}
+  {kind === 'lamp' && <g><path d="M-4 0v-250h8V0z" fill="var(--ink)" /><path d="M0-248c4-30 50-34 60-10" fill="none" /><path d="M44-258h34l8 20H36z" fill="var(--marigold-hot)" /></g>}
+</g>

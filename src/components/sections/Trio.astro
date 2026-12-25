@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import cook from '~/assets/photos/cook.jpg';
+import eat from '~/assets/photos/eat.jpg';
+import ride from '~/assets/photos/ride.jpg';
+const rows = [
+  { word: 'You cook.', shape: 'arch', img: cook, alt: 'A hand turns a roti on a hot iron pan', text: 'Dal and rice, last night’s sabzi, the roti only you make right. Priya LunchBox never cooks and never opens the box. It is your food, in your own tiffin.' },
+  { word: 'We ride.', shape: 'sign', img: ride, alt: 'A bicycle by a lit shop, its handlebars hung with bright lunch carriers', text: 'A rider our team has approved comes to your door in the morning, checks the mark on the lid and carries the box to school with the others on the same road.' },
+  { word: 'They eat.', shape: 'plate', img: eat, alt: 'A steel plate with roti, vegetables and dal', text: 'The box reaches the school gate before the bell. It left your kitchen this morning, not at six with the school bag, so lunch is still lunch.' },
+];
+---
+<section class="trio on-dark" aria-label="How it works, in one breath">
+  <div class="wrap">
+    {rows.map((r, i) => (
+      <div class:list={['row', { flip: i === 1 }]} data-paint>
+        <div class="say"><h2 aria-label={r.word}><span class="line" aria-hidden="true">{r.word}</span><span class="fill" aria-hidden="true">{r.word}</span></h2><p class="lede">{r.text}</p></div>
+        <figure class={r.shape}><div><Image src={r.img} alt={r.alt} widths={[420, 720, 1080]} sizes="(max-width: 760px) 88vw, 40vw" quality={74} data-drift /></div></figure>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .trio { background: var(--berry); color: #fff; padding: clamp(8rem, 14vw, 13rem) 0 clamp(7rem, 12vw, 11rem); overflow: clip; }
+  .row { display: grid; grid-template-columns: 1.28fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+  .row + .row { margin-top: clamp(4.5rem, 9vw, 8rem); } .flip { grid-template-columns: 1fr 1.28fr; } .flip .say { order: 2; }
+  h2 { position: relative; font-size: clamp(3.9rem, 11.6vw, 11rem); line-height: 1; white-space: nowrap; letter-spacing: -.015em; }
+  .line { color: transparent; -webkit-text-stroke: 2.5px var(--pink); }
+  .fill { position: absolute; inset: 0 auto auto 0; color: var(--marigold-hot); padding: .1em .1em .15em 0; margin: -.1em 0 0; clip-path: inset(-10% 0 -20% -5%); }
+  .lede { margin-top: 1.5rem; max-width: 27em; }
+  figure > div { overflow: hidden; border: 5px solid var(--ink); box-shadow: 12px 14px 0 var(--berry-deep); }
+  figure :global(img) { width: 100%; height: 118%; object-fit: cover; }
+  .arch > div { aspect-ratio: 4 / 5; border-radius: 50vw 50vw 28px 28px; } .sign > div { aspect-ratio: 5 / 5.4; border-radius: 28px; rotate: -3deg; } .sign :global(img) { object-position: 60% 84%; }
+  .plate > div { aspect-ratio: 1; border-radius: 50%; } .plate :global(img) { object-position: 55% 50%; }
+  @media (max-width: 760px) { .row, .flip { grid-template-columns: 1fr; } .flip .say { order: 0; } h2 { font-size: 19vw; } figure { width: 84%; } .flip figure { justify-self: end; } }
+</style>

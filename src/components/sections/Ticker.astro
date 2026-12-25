@@ -1,0 +1,11 @@
+---
+const words = ['Packed at home', 'Marked on the lid', 'Collected with a code', 'Followed on the map', 'Photographed at the gate'];
+---
+<div class="tape" aria-hidden="true"><div class="run" data-ticker>{[0, 1, 2, 3].map(() => <span>{words.map((w) => <><b>{w}</b><svg viewBox="0 0 40 40"><path d="M20 36C8 27 3 21 3 14 3 8 7 4 12 4c4 0 7 2 8 5 1-3 4-5 8-5 5 0 9 4 9 10 0 7-5 13-17 22Z" /></svg></>)}</span>)}</div></div>
+<style>
+  .tape { position: relative; z-index: 4; margin-block: -1.5rem -2.8rem; rotate: -1.3deg; width: 104%; left: -2%; background: var(--ink); border-block: 5px solid var(--marigold-hot); overflow: hidden; padding: .85rem 0 .6rem; }
+  .run { display: flex; width: max-content; animation: tape 46s linear infinite; }
+  @keyframes tape { to { transform: translateX(-25%); } }
+  span { display: flex; align-items: center; } b { font: 400 clamp(1.5rem, 2.6vw, 2.4rem)/1.2 var(--display); color: #fff; padding: 0 1.4rem; white-space: nowrap; }
+  svg { width: 1.7rem; fill: var(--pink); flex: none; }
+</style>

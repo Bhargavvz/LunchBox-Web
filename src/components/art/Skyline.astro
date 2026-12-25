@@ -1,0 +1,16 @@
+---
+/** Hyderabad on the horizon: Charminar between domes and water tanks, one flat colour so it stays in the distance. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['skyline', cls]} viewBox="0 0 2400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g fill="currentColor">
+    <path d="M0 420V300h90v-50h120v80h60V210h110v210zM420 420V280h80v-60h36v-34h20v34h40v200zM690 420V320q50-90 100 0v100zM820 420V250h130v170zM1640 420V270h110v150zM1780 420V300q60-104 120 0v120zM1930 420V220h90v70h90v130zM2140 420V310h60v-80h100v60h100v130z" />
+    <g transform="translate(1060 0)">
+      <path d="M40 420V210h400v210h-70v-96a130 130 0 0 0-260 0v96z" /><path d="M30 196h420v20H30zM70 150h340v50H70zM60 142h360v12H60zM196 142q44-64 88 0z" />
+      {[14, 426].map((x) => <g transform={`translate(${x} 0)`}><path d="M0 420V96h40v324zM-9 230h58v12H-9zM-9 160h58v12H-9zM-7 92h54v12H-7zM0 92q20-60 40 0zM17 20h6v30h-6z" /></g>)}
+      {[118, 330].map((x) => <g transform={`translate(${x} 0)`}><path d="M0 200V84h32v116zM-6 116h44v9H-6zM0 82q16-46 32 0zM13 24h6v24h-6z" /></g>)}
+      <path d="M130 170h20v30h-20zM178 170h20v30h-20zM230 170h20v30h-20zM282 170h20v30h-20zM330 170h20v30h-20z" fill="#fff" opacity=".3" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+---
+import Base from '~/layouts/Base.astro';
+import Ask from '~/components/sections/Ask.astro';
+import Control from '~/components/sections/Control.astro';
+import Hero from '~/components/sections/Hero.astro';
+import Journey from '~/components/sections/Journey.astro';
+import Lid from '~/components/sections/Lid.astro';
+import Privacy from '~/components/sections/Privacy.astro';
+import Questions from '~/components/sections/Questions.astro';
+import Riders from '~/components/sections/Riders.astro';
+import Schools from '~/components/sections/Schools.astro';
+import Ticker from '~/components/sections/Ticker.astro';
+import Tiers from '~/components/sections/Tiers.astro';
+import Trio from '~/components/sections/Trio.astro';
+import { SERVICE_CITY } from '~/lib/brand';
+import { QUESTIONS } from '~/lib/questions';
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QUESTIONS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
+---
+<Base home title={`Priya LunchBox: home-cooked lunch, from your door to the school gate in ${SERVICE_CITY}`} description={`You cook lunch at home. A Priya LunchBox rider collects it and hands it over at your child’s school before the bell, and you follow it on the map. Starting in ${SERVICE_CITY}.`} schema={schema}>
+  <Hero /><Ticker /><Trio /><Journey /><Tiers /><Lid /><Privacy /><Riders /><Schools /><Control /><Questions /><Ask />
+</Base>
+<script>import '~/scripts/home';</script>

@@ -1,0 +1,48 @@
+---
+/**
+ * One building on the street, drawn from a few choices so a whole road can be laid out without repeating itself.
+ * Origin is the bottom-left corner of the wall, on the pavement.
+ */
+export interface BuildingProps {
+  x: number; w: number; h: number; wall: string; trim?: string;
+  kind?: 'house' | 'shop' | 'flats' | 'home'; sign?: string; signLang?: string; awning?: [string, string]; roof?: 'tank' | 'plants' | 'clothes' | 'dish' | 'none';
+}
+const { x, w, h, wall, trim = '#fff', kind = 'house', sign, awning = ['var(--berry)', '#fff'], roof = 'none' } = Astro.props as BuildingProps;
+const floors = Math.max(kind === 'shop' ? 0 : 1, Math.floor((h - (kind === 'shop' ? 196 : 120)) / 96));
+const cols = Math.max(1, Math.floor((w - 30) / 82));
+const gap = (w - cols * 50) / (cols + 1);
+const wins = Array.from({ length: floors * cols }, (_, i) => ({ c: i % cols, r: Math.floor(i / cols), x: gap + (i % cols) * (50 + gap), y: -h + 40 + Math.floor(i / cols) * 96, k: (i * 7 + Math.round(w)) % 3 }));
+const stripes = Math.round((w - 12) / 26);
+const sw = (w - 12) / stripes;
+---
+<g transform={`translate(${x} 0)`} stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  {roof === 'tank' && <g><path d={`M${w * .56} ${-h}v-26M${w * .56 + 60} ${-h}v-26`} /><rect x={w * .56 - 8} y={-h - 74} width="76" height="50" rx="10" fill="var(--ink)" /><path d={`M${w * .56 + 4} ${-h - 56}h52`} stroke="#fff" stroke-width="4" opacity=".4" /></g>}
+  {roof === 'plants' && [0.16, 0.4, 0.66].map((p) => <g><path d={`M${w * p + 16} ${-h - 22}c-22-10-24-34-14-46 10 8 14 18 14 30 4-18 12-28 26-32 4 20-6 42-26 48Z`} fill="var(--leaf)" /><path d={`M${w * p} ${-h - 24}h34l-6 24h-22z`} fill="#D2603A" /></g>)}
+  {roof === 'dish' && <g><path d={`M${w * .7} ${-h}v-22`} /><path d={`M${w * .7 - 34} ${-h - 56}a36 36 0 0 0 58 34Z`} fill="#fff" /><path d={`M${w * .7 - 6} ${-h - 40}l22-20`} /></g>}
+  {roof === 'clothes' && <g><path d={`M18 ${-h}v-74M${w - 18} ${-h}v-74`} /><path d={`M18 ${-h - 68}Q${w / 2} ${-h - 50} ${w - 18} ${-h - 68}`} fill="none" stroke-width="4" /><g class="sway"><path d={`M${w * .2} ${-h - 60}h34v40h-34z`} fill="#fff" /><path d={`M${w * .45} ${-h - 58}h30l-4 34h-22z`} fill="var(--berry)" /><path d={`M${w * .68} ${-h - 60}h28v46h-28z`} fill="var(--marigold-hot)" /></g></g>}
+  <rect x="0" y={-h} width={w} height={h} fill={wall} />
+  <path d={`M${w - 22} ${-h + 4}V-4h18V${-h + 4}z`} fill="var(--ink)" opacity=".12" stroke="none" />
+  <rect x="-9" y={-h - 6} width={w + 18} height="20" rx="4" fill={trim} />
+  {wins.map((v) => (
+    <g transform={`translate(${v.x} ${v.y})`}>
+      <path d="M0 62V22a25 25 0 0 1 50 0v40z" fill={v.k === 0 ? '#FFF3C4' : 'var(--ink)'} />
+      {v.k === 0 ? <path d="M25-2v62M2 30h46" stroke-width="5" /> : <path d="M13 6v54M25 0v60M37 6v54" stroke={wall} stroke-width="4" />}
+      <rect x="-7" y="60" width="64" height="11" rx="4" fill={trim} />
+      {v.k === 2 && <g><path d="M4 58c-6-12 0-20 6-22 2 6 4 8 6 14 2-10 8-16 14-14 0 10-4 18-10 22Z" fill="var(--leaf)" stroke-width="4" /></g>}
+    </g>
+  ))}
+  {kind === 'shop' ? (
+    <g>
+      <rect x="14" y="-104" width={w - 28} height="104" fill="var(--ink)" />
+      <path d={`M24-34h${w - 48}v34H24z`} fill="#C98A4B" /><g stroke-width="4"><circle cx={w * .24} cy="-48" r="12" fill="var(--marigold-hot)" /><circle cx={w * .24 + 26} cy="-46" r="11" fill="#E0342B" /><rect x={w * .56} y="-66" width="20" height="30" rx="4" fill="#fff" /><rect x={w * .56 + 26} y="-60" width="20" height="24" rx="4" fill="#8CCBE0" /></g>
+      {Array.from({ length: stripes }, (_, i) => <path d={`M${6 + i * sw}-128h${sw}l${(i - stripes / 2) * 1.6 + 1} 34a${sw / 2} 10 0 0 1-${sw} 0z`} fill={awning[i % 2]} stroke-width="5" />)}
+      {sign && <g><rect x="4" y="-178" width={w - 8} height="46" rx="5" fill={awning[0]} /><text x={w / 2} y="-145" text-anchor="middle" class="sign" fill="#fff">{sign}</text></g>}
+    </g>
+  ) : (
+    <g transform={`translate(${w / 2 - 34} 0)`}>
+      <path d="M0 0v-80a34 34 0 0 1 68 0V0z" fill={kind === 'home' ? 'var(--berry)' : 'var(--blue)'} /><path d="M34-112V0M10-22h14M44-22h14" stroke-width="5" /><circle cx="26" cy="-46" r="4" fill="var(--marigold-hot)" stroke="none" />
+      {kind === 'home' && <g><path d="M-14-112c12 14 24 14 34 2 8 10 20 10 28 0 10 12 22 12 34-2" fill="none" stroke="var(--leaf)" stroke-width="8" /><g fill="var(--marigold-hot)" stroke-width="3">{[-6, 12, 34, 56, 74].map((d, i) => <circle cx={d} cy={i % 2 ? -98 : -102} r="7" />)}</g></g>}
+      <rect x="-12" y="-9" width="92" height="12" rx="3" fill={trim} />
+    </g>
+  )}
+</g>

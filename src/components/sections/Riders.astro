@@ -1,0 +1,51 @@
+---
+import camera from '~/assets/screens/rider-camera.png';
+import route from '~/assets/screens/rider-route.png';
+import stop from '~/assets/screens/rider-stop.png';
+import { mailto } from '~/lib/brand';
+import Phone from '~/components/Phone.astro';
+import Scooter from '~/components/art/Scooter.astro';
+const items = [
+  ['The best order, worked out', 'Every stop is lined up for the shortest sensible route, and opens in Google Maps with one tap.'],
+  ['The right box, every time', 'Match the mark on the lid, enter the code or scan it, and the pickup is done.'],
+  ['No signal, no problem', 'Pickups and handovers are kept on the phone and sent when the network is back.'],
+  ['Help is one button away', 'SOS goes straight to our control room, with the rider’s position if the phone has it.'],
+  ['Pay you can check', 'Earnings by day and by month, what each day’s pay is made of, and every payout.'],
+];
+---
+<section class="riders" id="riders">
+  <div class="wrap grid">
+    <div class="say">
+      <h2>A calm morning for riders too</h2>
+      <p class="lede">Riders have an app of their own. It says where to go next, which box to take and what the family asked for, and stays out of the way in between.</p>
+      <dl>{items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <a class="btn" href={mailto('riders')}>Ask about riding with us</a>
+    </div>
+    <div class="fan" data-fan>
+      <div><Phone screens={[{ src: stop, alt: 'Rider app, a pickup: the mark ZB96 to match on the lid, the address and the note “Ring the bell twice. The dog is friendly.”', time: '10:51' }]} /></div>
+      <div><Phone screens={[{ src: camera, alt: 'Rider app, handover: boxes ticked off and the camera ready for the photo at the school', time: '11:44' }]} /></div>
+      <div><Phone screens={[{ src: route, alt: 'Rider app, today’s route: four stops in order on a map, with the shift’s distance and time', time: '10:40' }]} /></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="swap" data-swap>
+      <div class="tale"><h3>And if a scooter breaks down?</h3><p>Another rider nearby takes over. One shows a code, the other enters it and counts the boxes, and lunch rides on. Parents keep watching the same map, now with the new rider on it.</p></div>
+      <div class="scene" aria-hidden="true">
+        <div class="one"><Scooter /><svg class="puff" viewBox="0 0 120 120"><g fill="#fff" stroke="var(--ink)" stroke-width="5"><circle cx="44" cy="76" r="24" /><circle cx="74" cy="60" r="19" /><circle cx="54" cy="34" r="14" /></g></svg></div>
+        <span class="code">518 204</span><div class="two"><Scooter /></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .riders { background: var(--marigold); padding: clamp(6rem, 11vw, 10rem) 0 clamp(5rem, 9vw, 8rem); overflow: clip; }
+  .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; } h2 { font-size: clamp(2.6rem, 5.6vw, 5.3rem); } .lede { margin-top: 1.3rem; font-weight: 600; }
+  dl { display: grid; gap: 1.1rem; margin: 2rem 0 2.3rem; } dt { font: 700 1.5rem/1.15 var(--head); } dd { max-width: 34em; }
+  .fan { position: relative; aspect-ratio: 1; } .fan > div { position: absolute; width: 38%; left: 34%; top: 6%; transform-origin: 50% 130%; }
+  .fan > div:nth-child(1) { rotate: -12deg; translate: -52% 5%; } .fan > div:nth-child(2) { rotate: 12deg; translate: 52% 5%; }
+  .swap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem 3rem; align-items: center; margin-top: clamp(4rem, 8vw, 7rem); padding: clamp(1.6rem, 3vw, 2.8rem) clamp(1.4rem, 3.4vw, 3.2rem); background: #fff; border: 5px solid var(--ink); border-radius: 30px; box-shadow: 0 12px 0 var(--ink); }
+  .swap h3 { font: 400 clamp(1.9rem, 3vw, 2.9rem)/1.05 var(--display); } .swap p { margin-top: .8rem; }
+  .scene { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-top: 3.4rem; border-bottom: 5px solid var(--ink); } .one { position: relative; } .one > :global(.scooter) { rotate: -3deg; } .scene :global(.scooter) { width: 100%; overflow: visible; }
+  .puff { position: absolute; width: 27%; right: -2%; top: 13%; } .code { position: absolute; left: 50%; top: 0; translate: -50% 0; z-index: 1; padding: .55rem 1rem .35rem; background: var(--berry); color: #fff; border: var(--line); border-radius: 12px; font: 700 clamp(1.4rem, 2.4vw, 2.1rem)/1 var(--head); letter-spacing: .06em; white-space: nowrap; }
+  @media (max-width: 860px) { .grid, .swap { grid-template-columns: 1fr; } .fan { margin: 1rem -4% 0; } }
+</style>

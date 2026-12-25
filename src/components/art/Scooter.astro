@@ -1,0 +1,42 @@
+---
+/** The rider on a scooter, facing right, with the lunchboxes strapped behind. data-part="wheel" turns, "crate" bounces. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const wheels = [122, 402];
+---
+<svg class:list={['scooter', cls]} viewBox="0 0 520 400" aria-hidden="true">
+  <ellipse cx="262" cy="376" rx="206" ry="10" fill="var(--ink)" opacity=".28" />
+  <g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    {wheels.map((x) => (
+      <g data-part="wheel"><circle cx={x} cy="330" r="42" fill="var(--ink)" /><circle cx={x} cy="330" r="22" fill="#fff" /><path d={`M${x} 310v40M${x - 20} 330h40`} stroke-width="5" /></g>
+    ))}
+    <g data-part="crate">
+      <path d="M28 214h122v18H28z" fill="var(--ink)" />
+      <rect x="22" y="112" width="116" height="104" rx="12" fill="var(--berry)" /><path d="M25 176h110v28a9 9 0 0 1-9 9H34a9 9 0 0 1-9-9z" fill="var(--berry-deep)" stroke="none" />
+      <path d="M80 190c-20-14-28-24-28-35 0-9 6-15 14-15 6 0 11 3 14 8 3-5 8-8 14-8 8 0 14 6 14 15 0 11-8 21-28 35Z" fill="#fff" stroke-width="5" />
+      <g><path d="M36 72c0-20 36-20 36 0" fill="none" /><rect x="30" y="72" width="48" height="19" rx="6" fill="#fff" /><rect x="30" y="91" width="48" height="21" rx="6" fill="var(--marigold-hot)" /></g>
+      <g><path d="M92 84c0-18 32-18 32 0" fill="none" /><rect x="86" y="84" width="44" height="28" rx="6" fill="var(--blue)" /></g>
+    </g>
+    <path d="M342 158l-16-34" stroke-width="9" /><circle cx="322" cy="116" r="11" fill="#fff" />
+    <path d="M66 312C52 246 92 218 152 216h92c10 0 14 6 15 16l7 44c2 10 6 14 15 14h34c10 0 15-5 17-14l24-104c3-12 11-18 21-16l14 3 18 106c5 26-6 41-24 41h-26c-6 22-20 30-38 30H178c-4-34-28-54-56-54s-48 16-56 30Z" fill="#fff" />
+    <path d="M66 312C58 272 72 246 98 232c36-2 88 0 104 26 10 16 10 48 6 78h-30c-4-34-28-54-56-54s-48 16-56 30Z" fill="var(--marigold-hot)" />
+    <path d="M356 190l14 82" stroke="var(--marigold-hot)" stroke-width="10" />
+    <path d="M344 322c4-40 34-58 66-50 28 7 42 28 44 48-36-14-72-14-110 2Z" fill="var(--marigold-hot)" />
+    <path d="M136 196h110a14 14 0 0 1 0 26H136a13 13 0 0 1 0-26Z" fill="var(--ink)" />
+    <path d="M196 206c30 8 64 4 88 6 14 1 18 12 16 26l-6 50" fill="none" stroke-width="44" /><path d="M196 206c30 8 64 4 88 6 14 1 18 12 16 26l-6 48" fill="none" stroke="var(--blue)" stroke-width="31" />
+    <path d="M272 288h34c14 2 22 8 24 18h-58Z" fill="#fff" />
+    <path d="M172 210c-8-46 2-94 34-112 24-12 48 0 54 24 8 32 2 62-6 92-28 8-56 6-82-4Z" fill="var(--berry)" />
+    <path d="M196 212c-6-34-2-74 12-102" fill="none" stroke="var(--marigold-hot)" stroke-width="13" stroke-linecap="butt" />
+    <path d="M230 128c14 30 40 40 92 28" fill="none" stroke-width="33" /><path d="M230 128c14 30 40 40 88 29" fill="none" stroke="var(--berry)" stroke-width="20" />
+    <circle cx="330" cy="153" r="13" fill="#B8703F" />
+    <path d="M362 156l-34-4" stroke-width="11" />
+    <path d="M222 94h26v18c-8 8-20 8-26 0Z" fill="#B8703F" />
+    <g data-part="head">
+      <path d="M208 58h72c4 24-8 46-34 46-22 0-38-18-38-46Z" fill="#B8703F" />
+      <path d="M262 74h.1" stroke-width="10" /><path d="M250 90c8 5 16 3 21-4" fill="none" stroke-width="5" />
+      <path d="M196 66c-4-36 18-60 48-60 28 0 46 20 47 46l14 6c4 2 3 8-2 8Z" fill="var(--marigold-hot)" /><path d="M208 42c4-12 12-20 24-23" stroke="#fff" stroke-width="7" opacity=".8" fill="none" />
+      <path d="M206 68c0 22 10 34 24 40" fill="none" stroke-width="5" />
+    </g>
+    <circle cx="378" cy="180" r="17" fill="#FFF3C4" />
+  </g>
+</svg>

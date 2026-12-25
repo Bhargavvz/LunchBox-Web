@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import curry from '~/assets/photos/curry.jpg';
+import dal from '~/assets/photos/dal.jpg';
+import rice from '~/assets/photos/rice.jpg';
+import alerts from '~/assets/screens/alerts.png';
+import calendar from '~/assets/screens/calendar.png';
+import chat from '~/assets/screens/chat.png';
+import hindi from '~/assets/screens/hindi.png';
+import today from '~/assets/screens/today.png';
+import Phone from '~/components/Phone.astro';
+const tiers = [
+  { title: 'Set up once', food: rice, zoom: '110%', pos: '50% 50%', mark: 'KT', phone: { src: today, alt: 'Parent app, Today: two lunchboxes with pickup times, school deadline and progress from home to school', time: '10:30' }, items: [
+    ['Every child in one place', 'Add each child’s school, class, section and roll number. Each has a plan of their own.'],
+    ['A pin on the right door', 'Drop the pin yourself, name a landmark and leave a note: “Ring the bell twice.”'],
+    ['Only the days you want', 'Pick a monthly or quarterly plan and the weekdays that suit you. The full price is on the screen before you pay, and a plan never renews by itself.'],
+    ['A note for the school', 'Tell the school about an allergy. Riders never see it.'],
+  ] },
+  { title: 'Then every school day', food: dal, zoom: '158%', pos: '49.5% 48.5%', mark: '47', phone: { src: calendar, alt: 'Parent app, Leave days: a calendar where a parent taps a pickup day to skip it', time: '19:40' }, extra: { src: alerts, alt: 'Parent app, Notifications: an alert for each step from pickup to handover', time: '11:46' }, items: [
+    ['Skip a day in one tap', 'Child staying home? Take the day off until 9 pm the evening before. School holidays are skipped for you.'],
+    ['Alerts when it matters', 'Rider on the way, box collected, box at the school. Three glances and you are done.'],
+    ['A photo from the gate', 'See the handover photo with its time, then rate the delivery.'],
+    ['Two children, two boxes', 'Different schools or the same one: each lunchbox has its own code, map and timeline.'],
+  ] },
+  { title: 'And when you need us', food: curry, zoom: '205%', pos: '88% 40%', mark: 'KT', phone: { src: chat, alt: 'Parent app, support chat: a parent asks about a change of class and gets an answer in five minutes', time: '09:12' }, extra: { src: hindi, alt: 'The same Today screen in Hindi', time: '10:52' }, items: [
+    ['A person, in a chat', 'Our team replies from 7 in the morning to 9 at night, every day. Send a photo, or tap a ready answer to common questions.'],
+    ['हिन्दी or English', 'Switch the whole app, in light or dark.'],
+    ['A receipt for every payment', 'UPI, card or netbanking on Razorpay’s own secure page. We never see your card.'],
+    ['Your data stays yours', 'Download everything we hold, or delete your account, from inside the app.'],
+  ] },
+];
+---
+<section class="tiers" id="parents">
+  <div class="awning" aria-hidden="true"></div><div class="awning-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <header><h2>One app for parents, packed in three tiers</h2><p class="lede">Lift the lids. This is all of it, with nothing hidden at the bottom.</p></header>
+    {tiers.map((t, i) => (
+      <article class:list={['tier', { flip: i === 1 }]} data-tier>
+        <div class="see">
+          <div class="tin"><div class="food" data-food><Image src={t.food} alt="" widths={[480, 800, 1200]} sizes="(max-width: 860px) 110vw, 48vw" quality={72} style={`width:${t.zoom};height:${t.zoom};object-position:${t.pos}`} /></div><div class="lid" data-lid><b>{t.mark}</b></div></div>
+          {t.extra && <div class="extra" data-extra><Phone screens={[t.extra]} sizes="(max-width: 860px) 36vw, 220px" /></div>}
+          <div class="main" data-main><Phone screens={[t.phone]} sizes="(max-width: 860px) 50vw, 300px" /></div>
+        </div>
+        <div class="tell"><h3>{t.title}</h3><dl>{t.items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .tiers { position: relative; background: var(--pink-pale); padding: clamp(10rem, 17vw, 16rem) 0 clamp(6rem, 11vw, 10rem); overflow: clip; }
+  header { max-width: 58rem; } header .lede { margin-top: 1.4rem; font-weight: 600; }
+  .tier { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2.5rem, 6vw, 6.5rem); align-items: center; margin-top: clamp(5rem, 10vw, 9rem); }
+  .flip { grid-template-columns: 1fr 1.15fr; } .flip .see { order: 2; }
+  .see { position: relative; padding: 0 12% 7% 0; } .flip .see { padding: 0 0 7% 12%; }
+  .tin { position: relative; aspect-ratio: 1; border-radius: 50%; border: 5px solid var(--ink); padding: 5.4%; background: conic-gradient(from 20deg, #fff, #b9bcc4 9%, #f4f5f7 17%, #9da1ab 29%, #eceef1 40%, #b4b8c1 52%, #fff 61%, #a4a8b2 74%, #eef0f3 86%, #fff); box-shadow: 14px 16px 0 rgb(42 15 29 / .2); }
+  .food { height: 100%; border-radius: 50%; overflow: hidden; border: 5px solid var(--ink); display: grid; place-items: center; background: #e9c67a; box-shadow: inset 0 0 0 8px #000; }
+  .food :global(img) { max-width: none; object-fit: cover; }
+  .lid { position: absolute; inset: 3%; display: none; place-items: center; border-radius: 50%; border: 5px solid var(--ink); background: radial-gradient(circle, transparent 0 57%, rgb(42 15 29 / .16) 57.300% 58.500%, transparent 59%), repeating-radial-gradient(circle, rgb(255 255 255 / .2) 0 2px, transparent 2px 6px), conic-gradient(from -30deg, #f7f8fa, #aeb2bc 11%, #fdfdfe 20%, #959aa6 33%, #e6e8ec 45%, #a9adb8 57%, #fff 66%, #9a9faa 80%, #f7f8fa); box-shadow: 8px 12px 0 rgb(42 15 29 / .25); }
+  :global(.motion) .lid { display: grid; } .lid b { font: 400 clamp(5rem, 12vw, 11.5rem)/1 var(--display); color: var(--berry); }
+  .main { position: absolute; width: 41%; right: 0; bottom: 0; rotate: 4deg; } .flip .main { right: auto; left: 0; rotate: -4deg; }
+  .extra { position: absolute; width: 31%; left: 3%; bottom: -5%; rotate: -8deg; } .flip .extra { left: auto; right: 3%; rotate: 8deg; }
+  h3 { font: 400 clamp(2.1rem, 3.6vw, 3.4rem)/1.04 var(--display); color: var(--berry); }
+  dl { margin-top: 1.7rem; display: grid; gap: 1.35rem; } dt { font: 700 1.55rem/1.15 var(--head); } dd { margin-top: .15rem; max-width: 31em; }
+  @media (max-width: 860px) { .tier, .flip { grid-template-columns: 1fr; } .flip .see { order: 0; } .see, .flip .see { margin-inline: -4%; padding-bottom: 14%; } .extra { bottom: 3%; } }
+</style>

@@ -1,0 +1,21 @@
+---
+import Page from '~/layouts/Page.astro';
+import { COMPLAINT_SUBJECT, MAILBOXES, PUBLIC_CONTACTS, SUPPORT_HOURS } from '~/lib/brand';
+const boxes = PUBLIC_CONTACTS.map((k) => MAILBOXES[k]);
+---
+<Page title="Contact us" description="Write to Priya LunchBox about pickups, riding with us, payments, privacy or a child’s safety.">
+  <header class="page-head"><h1 class="painted">Contact us</h1><p>Parents and riders get the quickest answer in the app, under Help &amp; support. For everything else, pick the right letterbox.</p></header>
+  <ul class="boxes">
+    {boxes.map((b) => <li class={b.key}><a href={`mailto:${b.address}`}><svg viewBox="0 0 120 150" aria-hidden="true"><g stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 118h20v28H50z" fill="var(--ink)" /><path d="M16 118V54a44 40 0 0 1 88 0v64z" fill="var(--c)" /><path d="M10 118h100" stroke-width="10" /><path d="M36 60h48" stroke-width="12" /><rect x="36" y="78" width="48" height="24" rx="3" fill="#fff" /><path d="M44 87h32M44 94h20" stroke-width="3" /></g></svg><span><b>{b.label}</b><span class="adr">{b.address}</span><span>{b.purpose}</span></span></a></li>)}
+  </ul>
+  <article class="legal">
+    <section><h2>When we answer</h2><p>{SUPPORT_HOURS.label}, India time. Messages that arrive at night are answered first thing in the morning. Trouble with today’s delivery, and anything about a child’s safety, is picked up straight away.</p></section>
+    <section><h2>Complaints</h2><p>If support has not put things right, write to our grievance officer at <a href={`mailto:${MAILBOXES.privacy.address}?subject=${encodeURIComponent(COMPLAINT_SUBJECT)}`}>{MAILBOXES.privacy.address}</a> with the subject “{COMPLAINT_SUBJECT}” and your conversation reference, which starts with PL-. We acknowledge it within 24 hours and reply within 7 days.</p></section>
+  </article>
+</Page>
+<style>
+  .boxes { max-width: calc(56rem + 2 * var(--gut)); margin: 4rem auto 0; padding: 0 var(--gut); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem 2.5rem; }
+  .boxes a { --c: var(--berry); display: flex; gap: 1.4rem; align-items: center; padding: 1.2rem 0; text-decoration: none; height: 100%; } .riders a { --c: var(--marigold-hot); } .billing a { --c: var(--leaf); } .safety a { --c: #e0442e; } .privacy a { --c: var(--blue); }
+  .boxes svg { width: 5.6rem; flex: none; transform-origin: 50% 100%; transition: rotate .35s cubic-bezier(.2, .8, .3, 1.8); } .boxes a:hover svg { rotate: -6deg; }
+  .boxes a > span > * { display: block; } .boxes b { font: 700 1.6rem/1.15 var(--head); } .adr { color: var(--berry); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,17 @@
+---
+/** Neem Tree School: the made-up school the sample screens use. The bell (data-part="bell") rings at the end of the trip. */
+interface Props { x: number }
+const { x } = Astro.props;
+const wins = [40, 124, 208, 512, 596, 680];
+---
+<g transform={`translate(${x} 0)`} stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="-250" width="760" height="250" fill="#fff" /><rect x="-10" y="-262" width="780" height="24" rx="4" fill="var(--berry)" />
+  <path d="M4-70h752V-4H4z" fill="#F7E3EA" stroke="none" /><path d="M0-70h760" stroke-width="5" />
+  {wins.map((w) => <g transform={`translate(${w} 0)`}><path d="M0-96v-66a26 26 0 0 1 52 0v66z" fill="var(--blue)" /><path d="M26-186v90M4-140h44" stroke="#fff" stroke-width="5" /></g>)}
+  <path d="M286 0v-330L380-404l94 74V0z" fill="var(--marigold-hot)" /><path d="M270-322l110-88 110 88" fill="none" stroke-width="16" />
+  <circle cx="380" cy="-300" r="40" fill="#fff" /><path d="M380-326v26l18 12" fill="none" stroke-width="7" data-part="school-clock" />
+  <rect x="300" y="-236" width="160" height="44" rx="6" fill="var(--berry)" /><text x="380" y="-204" text-anchor="middle" class="sign" fill="#fff">SCHOOL</text>
+  <path d="M330 0v-112a50 50 0 0 1 100 0V0z" fill="var(--ink)" /><path d="M342 0v-108a38 38 0 0 1 38-38V0z" fill="var(--berry)" /><path d="M418 0v-108a38 38 0 0 0-38-38V0z" fill="var(--berry)" /><circle cx="370" cy="-58" r="4" fill="#fff" stroke="none" /><circle cx="390" cy="-58" r="4" fill="#fff" stroke="none" />
+  <path d="M352-404v-74a28 28 0 0 1 56 0v74z" fill="#fff" />
+  <g data-part="bell"><path d="M362-432c4-8 4-14 4-22a14 14 0 0 1 28 0c0 8 0 14 4 22z" fill="var(--marigold-hot)" stroke-width="5" /><circle cx="380" cy="-426" r="6" fill="var(--ink)" stroke="none" /></g>
+</g>

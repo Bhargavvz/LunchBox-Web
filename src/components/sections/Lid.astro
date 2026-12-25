@@ -1,0 +1,43 @@
+---
+const paints = [['Berry', '#A3214F'], ['Blue', '#235A8C'], ['Leaf', '#1D6B3F'], ['Chilli', '#C8321F'], ['Plum', '#2A0F1D']];
+---
+<section class="lids on-dark" id="mark" data-lids>
+  <div class="wrap grid">
+    <div class="plate" data-plate>
+      <svg viewBox="0 0 600 600" role="img" aria-labelledby="lid-title">
+        <title id="lid-title">A steel tiffin lid with a painted mark</title>
+        <defs>
+          <filter id="brush" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="7" /></filter>
+          <path id="rim" d="M300 300m-196 0a196 196 0 0 0 392 0" /><clipPath id="wipe"><rect x="40" y="170" width="520" height="260" data-wipe /></clipPath>
+        </defs>
+        <circle cx="300" cy="300" r="231" fill="none" stroke="#2a0f1d" stroke-opacity=".2" stroke-width="5" /><circle cx="300" cy="300" r="222" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" />
+        <g clip-path="url(#wipe)"><g filter="url(#brush)" class="mark" data-ink><text x="300" y="352" text-anchor="middle" data-mark>KT47</text><path d="M112 392c110 14 262-10 376 4" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" /></g></g>
+        <text class="name" dy="-8"><textPath href="#rim" startOffset="50%" text-anchor="middle" data-name-out>Aarav, class 4</textPath></text>
+      </svg>
+    </div>
+    <div class="say">
+      <h2>Two letters, two numbers, no mix-ups</h2>
+      <p class="lede">Steel tiffins all look alike. So every child in the app gets a small mark, and you paint or write it on the lid once. It never changes. The idea comes from Mumbai’s dabbawalas, who sort lunches by the signs painted on the boxes.</p>
+      <form data-paint-form>
+        <label for="lid-name">Try it with a name</label>
+        <div class="line"><input id="lid-name" name="name" maxlength="14" autocomplete="off" placeholder="Aarav" /><button class="btn gold" type="submit">Paint a lid</button></div>
+        <fieldset><legend>Paint</legend>{paints.map(([n, c], i) => <label class="pot" style={`--c:${c}`}><input type="radio" name="paint" value={c} checked={i === 0} /><span class="sr">{n}</span></label>)}</fieldset>
+        <p class="fine">Just for play. The app gives your child their real mark, and nothing you type here leaves this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+  .lids { position: relative; background: var(--blue); color: #fff; padding: clamp(6rem, 11vw, 10rem) 0; overflow: clip; }
+  .grid { display: grid; grid-template-columns: 1fr 1.02fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  h2 { font-size: clamp(2.5rem, 5.1vw, 4.9rem); } .lede { margin-top: 1.4rem; }
+  .plate { border-radius: 50%; border: 6px solid var(--ink); box-shadow: 18px 22px 0 rgb(42 15 29 / .32); background: repeating-radial-gradient(circle, rgb(255 255 255 / .22) 0 2px, transparent 2px 7px), conic-gradient(from calc(var(--spin, 0deg) - 30deg), #f7f8fa, #aeb2bc 11%, #fdfdfe 20%, #959aa6 33%, #e6e8ec 45%, #a9adb8 57%, #fff 66%, #9a9faa 80%, #f7f8fa); will-change: transform; }
+  svg { width: 100%; } .mark { color: #a3214f; } .mark text { font: 400 168px/1 var(--display); fill: currentColor; letter-spacing: .02em; } .name { font: 700 34px var(--head); fill: var(--ink); }
+  form { margin-top: 2rem; } form > label { font: 700 1.4rem/1 var(--head); }
+  .line { display: flex; gap: .9rem; margin-top: .6rem; } input[name='name'] { flex: 1 1 12rem; min-width: 0; min-height: 3.4rem; border: var(--line); border-radius: 14px; background: #fff; color: var(--ink); padding: .4rem 1rem 0; font: 700 1.4rem/1 var(--head); }
+  fieldset { display: flex; align-items: center; gap: .55rem; border: 0; padding: 0; margin: 1.5rem 0 0; } legend { float: left; margin-right: .6rem; font: 700 1.4rem/1 var(--head); padding: 0; }
+  .pot { position: relative; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--c); border: 3px solid #fff; cursor: pointer; transition: scale .2s cubic-bezier(.2, .8, .3, 1.5); } .pot input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .pot:hover { scale: 1.1; } .pot:has(:checked) { box-shadow: 0 0 0 4px var(--marigold-hot); } .pot:has(:focus-visible) { outline: 4px solid var(--marigold-hot); outline-offset: 5px; }
+  .fine { margin-top: 1.1rem; max-width: 32em; font-size: 1rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .plate { max-width: 30rem; } .line { flex-wrap: wrap; } }
+</style>

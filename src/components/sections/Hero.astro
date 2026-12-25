@@ -1,0 +1,55 @@
+---
+import { SERVICE_CITY } from '~/lib/brand';
+import Building from '~/components/art/Building.astro';
+import Mascot from '~/components/art/Mascot.astro';
+import School from '~/components/art/School.astro';
+import Scooter from '~/components/art/Scooter.astro';
+import Skyline from '~/components/art/Skyline.astro';
+import Tree from '~/components/art/Tree.astro';
+---
+<section class="hero" data-hero>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="far" aria-hidden="true" data-depth=".18"><Skyline /></div>
+  <div class="wrap copy">
+    <h1 class="painted" data-title>Beat the <br />lunch bell</h1>
+    <p class="lede" data-rise>You cook lunch at home. Our rider collects it from your door and hands it over at your child’s school before the bell rings. You can follow it the whole way.</p>
+    <div class="btn-row" data-rise><a class="btn" href="#ask">Ask for your school</a><a class="btn white" href="#journey">Follow a lunchbox</a><p class="where">Starting in {SERVICE_CITY}. <br />Coming to Google Play.</p></div>
+  </div>
+  <div class="street" aria-hidden="true">
+    <svg viewBox="-1960 -560 4960 560" preserveAspectRatio="xMaxYMax slice">
+      <Building x={-1960} w={280} h={340} wall="#fff" roof="plants" /><Tree x={-1600} s={.9} /><Building x={-1520} w={300} h={230} wall="#BFE3C6" kind="shop" sign="किराना" roof="tank" /><Building x={-1210} w={220} h={380} wall="#F58FB0" roof="dish" /><Tree x={-910} kind="palm" />
+      <Building x={-830} w={290} h={228} wall="#fff" kind="shop" sign="BOOKS" awning={['var(--blue)', '#fff']} roof="plants" /><Building x={-530} w={240} h={320} wall="#FFD680" roof="clothes" /><Tree x={-210} kind="lamp" /><Tree x={-120} s={.85} />
+      <Building x={-20} w={250} h={300} wall="#F58FB0" kind="home" roof="clothes" /><Building x={238} w={290} h={236} wall="#A9DCEC" kind="shop" sign="घर का खाना" roof="tank" />
+      <Building x={536} w={200} h={390} wall="#fff" roof="dish" /><Tree x={800} s={.9} /><Building x={880} w={300} h={226} wall="#FFD680" kind="shop" sign="CHAI" awning={['var(--leaf)', '#fff']} roof="plants" />
+      <Building x={1190} w={230} h={330} wall="#BFE3C6" roof="plants" /><Tree x={1486} kind="palm" /><Building x={1560} w={280} h={226} wall="#F58FB0" kind="shop" sign="फूल" awning={['var(--blue)', '#fff']} roof="none" />
+      <Tree x={1905} kind="lamp" /><Tree x={2010} /><School x={2110} /><Tree x={2930} kind="palm" />
+    </svg>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+  <div class="rider" aria-hidden="true" data-hero-rider><Scooter /></div>
+  <button class="tiffin" type="button" aria-label="Open the lunchbox" data-mascot><Mascot /></button>
+</section>
+<style>
+  .hero { --road: clamp(5.2rem, 11svh, 7rem); position: relative; isolation: isolate; min-height: max(100svh, 44rem); overflow: clip; background: var(--marigold); padding-bottom: calc(var(--road) + clamp(7rem, 18.5svh, 14rem)); }
+  .rays { position: absolute; left: 70%; bottom: 12%; width: 260vmax; aspect-ratio: 1; translate: -50% 50%; z-index: -4; background: repeating-conic-gradient(#f9b63f 0 7.5deg, transparent 7.5deg 15deg); -webkit-mask: radial-gradient(#000 12%, transparent 62%); mask: radial-gradient(#000 12%, transparent 62%); animation: turn 160s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+  .far { position: absolute; inset: auto -4% calc(var(--road) - 4px); height: clamp(15rem, 48svh, 30rem); color: #e48f10; z-index: -3; } .far :global(svg) { width: 100%; height: 100%; }
+  .copy { position: relative; z-index: 1; padding-top: clamp(6.4rem, 12.6svh, 9.5rem); }
+  h1 { font-size: clamp(4rem, min(13.6vw, 20.5svh), 15rem); line-height: .87; letter-spacing: -.012em; margin-left: -.03em; white-space: nowrap; }
+  .lede { max-width: 30em; margin-top: clamp(1.2rem, 2.8svh, 2.2rem); font-weight: 600; }
+  .btn-row { margin-top: 1.3rem; }
+  .btn-row { align-items: center; } .where { font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin-left: .4rem; }
+  .street { position: absolute; inset: auto 0 calc(var(--road) - 3px); height: clamp(8rem, 21svh, 15rem); z-index: -2; } .street svg { width: 100%; height: 100%; overflow: visible; }
+  .road { position: absolute; inset: auto 0 0; height: var(--road); z-index: -1; background: linear-gradient(#cdbfc4 0 13%, var(--ink) 13% 17%, #56333f 17%); }
+  .road::after { content: ''; position: absolute; inset: 56% 0 auto; height: 7px; background: repeating-linear-gradient(90deg, var(--marigold-hot) 0 58px, transparent 58px 116px); }
+  .rider { position: absolute; z-index: 0; left: 0; bottom: calc(var(--road) * .3); width: clamp(9rem, min(17vw, 27svh), 16rem); translate: 6vw 0; }
+  .tiffin { position: absolute; z-index: 2; right: clamp(var(--gut), 20vw, 27rem); bottom: calc(var(--road) * .34); width: clamp(9.5rem, min(27vw, 41svh), 28rem); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40px; }
+  .tiffin :global(svg) { width: 100%; overflow: visible; }
+  @media (max-width: 760px) {
+    .hero { padding-bottom: calc(var(--road) + 14.5rem); min-height: 100svh; }
+    h1 { font-size: min(16.8vw, 7.6rem); } .copy { padding-top: 6.4rem; } .btn { font-size: 1.16rem; padding-inline: .95rem; } .btn-row { gap: .8rem; } .where { margin: .2rem 0 0; } .where br { display: none; }
+    .tiffin { width: min(46vw, 13rem); right: .6rem; }
+    .rider { width: min(38vw, 9.4rem); translate: .6rem 0; }
+    .street { height: 11rem; }
+  }
+</style>

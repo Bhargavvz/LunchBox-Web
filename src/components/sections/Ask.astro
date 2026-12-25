@@ -1,0 +1,33 @@
+---
+import { MAILBOXES, SUPPORT_HOURS } from '~/lib/brand';
+import Mascot from '~/components/art/Mascot.astro';
+const to = MAILBOXES.support.address;
+---
+<section class="ask" id="ask">
+  <div class="wrap grid">
+    <div>
+      <h2 class="painted">Bring it to your school</h2>
+      <p class="lede">Tell us which school and roughly how many lunches. It helps us decide where to ride next.</p>
+      <form data-ask data-to={to} action={`mailto:${to}`} method="post" enctype="text/plain">
+        <fieldset><legend>I am writing as a</legend><div class="who">{['parent', 'school', 'rider'].map((w, i) => <label><input type="radio" name="who" value={w} checked={i === 0} /><span>{w}</span></label>)}</div></fieldset>
+        <div class="two"><p><label for="school">School</label><input id="school" name="school" required maxlength="80" autocomplete="off" /></p><p><label for="area">Area</label><input id="area" name="area" required maxlength="60" autocomplete="address-level3" /></p></div>
+        <p><label for="more">Anything else (optional)</label><textarea id="more" name="more" rows="3" maxlength="600"></textarea></p>
+        <div class="btn-row"><button class="btn gold" type="submit">Write the email</button><button class="btn white" type="button" data-copy={to}>Copy our address</button></div>
+        <p class="fine" role="status" data-ask-status>This opens your own email app with the message ready to send to {to}. Nothing is stored on this website. We answer {SUPPORT_HOURS.label}.</p>
+      </form>
+    </div>
+    <button class="tiffin" type="button" aria-label="Open the lunchbox" data-mascot><Mascot /></button>
+  </div>
+</section>
+<style>
+  .ask { position: relative; background: var(--berry); color: #fff; padding: clamp(6rem, 11vw, 10rem) 0 clamp(5rem, 9vw, 8rem); overflow: clip; }
+  .grid { display: grid; grid-template-columns: 1.25fr .8fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  h2 { --d: var(--marigold); font-size: clamp(3.2rem, 8.4vw, 8rem); line-height: .92; } .lede { margin-top: 1.6rem; }
+  form { margin-top: 2rem; display: grid; gap: 1.2rem; } fieldset { border: 0; padding: 0; margin: 0; } label, legend { font: 700 1.35rem/1.1 var(--head); } legend { padding: 0; margin-bottom: .55rem; }
+  .who { display: flex; flex-wrap: wrap; gap: .7rem; } .who label { position: relative; } .who input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; } .who span { display: block; padding: .75rem 1.2rem .55rem; border: 3px solid #fff; border-radius: 12px; } .who :checked + span { background: #fff; color: var(--berry-deep); } .who :focus-visible + span { outline: 4px solid var(--marigold-hot); outline-offset: 4px; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2rem; } input:not([type='radio']), textarea { display: block; width: 100%; margin-top: .4rem; min-height: 3.3rem; padding: .75rem 1rem .6rem; border: var(--line); border-radius: 12px; background: #fff; color: var(--ink); } textarea { resize: vertical; }
+  .fine { font-size: 1rem; max-width: 38em; }
+  .tiffin { width: 100%; max-width: 27rem; justify-self: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40px; } .tiffin :global(svg) { width: 100%; overflow: visible; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .tiffin { width: 62vw; } }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+</style>

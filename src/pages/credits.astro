@@ -1,0 +1,17 @@
+---
+import Page from '~/layouts/Page.astro';
+const photos = [
+  ['Hand turning a roti on a hot pan', 'Harsh Meena', 'https://unsplash.com/photos/hand-pressing-flatbread-on-hot-pan-fIxJFLNmGFc'],
+  ['Bicycle hung with bright lunch carriers', 'Anurag Jamwal', 'https://unsplash.com/photos/a-bicycle-with-colorful-containers-parked-outside-a-jewelry-shop-K1MDcV6Vw2Y'],
+  ['Steel plate with roti, vegetables and dal', 'Gayatri Malhotra', 'https://unsplash.com/photos/cooked-food-on-round-tray-mlwXrYYAOms'],
+  ['Cooked rice', 'Zoshua Colah', 'https://unsplash.com/photos/a-pile-of-cooked-white-rice-InXOWBFm33I'],
+  ['Dal in a steel pan', 'Nosh Caterers', 'https://unsplash.com/photos/a-bowl-of-food-on-a-table-with-spices-around-it-bSnw2hGdmHo'],
+  ['Vegetable curry', 'Zoshua Colah', 'https://unsplash.com/photos/a-variety-of-delicious-appetizing-curry-dishes-i0Dd1oxMz6c'],
+  ['Steel containers, shown in the rider app’s camera', 'Ricky Singh', 'https://unsplash.com/photos/a-group-of-metal-containers-hanging-from-a-ceiling-gw4kOJzpF0U'],
+];
+---
+<Page title="Photo credits" description="The photographers whose pictures appear on this website." index={false}>
+  <header class="page-head"><h1 class="painted">Photo credits</h1><p>Thank you to these photographers, who share their work on Unsplash.</p></header>
+  <article class="legal"><ul>{photos.map(([what, who, href]) => <li><a href={href} rel="noopener">{what}</a>, by {who}</li>)}</ul>
+  <section><h2>Everything else</h2><p>The drawings were made for this website. The app screens are the real Priya LunchBox apps, filled with made-up families, riders and a made-up school, on drawn maps. The lettering is set in Shrikhand, Khand and Hind, all under the SIL Open Font License.</p></section></article>
+</Page>

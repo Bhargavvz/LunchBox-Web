@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const at = (id: string) => (home ? `#${id}` : `/#${id}`);
+const links = [['How it works', 'journey'], ['Parents', 'parents'], ['Privacy', 'privacy'], ['Riders', 'riders'], ['Schools', 'schools'], ['Questions', 'questions']];
+---
+<header class="nav" data-nav>
+  <a class="brand" href={home ? '#main' : '/'} aria-label="Priya LunchBox, home"><Logo /></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span class="sr">Menu</span><i></i><i></i><i></i></button>
+  <nav id="menu" aria-label="Main">
+    <ul class="links">{links.map(([label, id]) => <li><a href={at(id!)}>{label}</a></li>)}</ul>
+    <a class="btn ask" href={at('ask')}>Ask for your school</a>
+  </nav>
+</header>
+<style>
+  .nav { position: fixed; z-index: 50; inset: 1rem var(--gut) auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; transition: translate .45s cubic-bezier(.3, .9, .3, 1); }
+  .nav[data-hidden='true'] { translate: 0 -7.5rem; }
+  .nav > * { pointer-events: auto; }
+  .brand { display: flex; padding: .5rem 1.05rem .5rem .55rem; border: var(--line); border-radius: 16px; background: #fff; text-decoration: none; box-shadow: 0 5px 0 var(--ink); }
+  nav { display: flex; align-items: center; gap: .5rem; }
+  .links { display: flex; padding: .35rem; border: var(--line); border-radius: 16px; background: #fff; box-shadow: 0 5px 0 var(--ink); }
+  .links a { display: block; padding: .62rem .85rem .45rem; border-radius: 10px; font: 600 1.16rem/1 var(--head); text-decoration: none; }
+  .links a:hover { background: var(--marigold-hot); }
+  .ask { --drop: 5px; min-height: 3.3rem; border-radius: 16px; font-size: 1.22rem; margin-left: .4rem; }
+  .burger { display: none; }
+  @media (max-width: 1080px) {
+    .burger { position: relative; z-index: 2; display: grid; place-content: center; gap: 6px; width: 3.4rem; height: 3.4rem; padding: 0; border: var(--line); border-radius: 16px; background: #fff; box-shadow: 0 5px 0 var(--ink); cursor: pointer; }
+    .burger i { width: 1.5rem; height: 3px; border-radius: 2px; background: var(--ink); transition: transform .3s, opacity .3s; }
+    .burger[aria-expanded='true'] i:nth-of-type(1) { transform: translateY(9px) rotate(45deg); }
+    .burger[aria-expanded='true'] i:nth-of-type(2) { opacity: 0; }
+    .burger[aria-expanded='true'] i:nth-of-type(3) { transform: translateY(-9px) rotate(-45deg); }
+    .brand { position: relative; z-index: 2; }
+    nav { position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: stretch; justify-content: center; gap: 2rem; padding: 6rem var(--gut) 2rem; background: var(--marigold); visibility: hidden; clip-path: circle(0 at calc(100% - 3rem) 3rem); transition: clip-path .5s cubic-bezier(.6, 0, .2, 1), visibility 0s .5s; }
+    .nav[data-open='true'] nav { visibility: visible; clip-path: circle(150% at calc(100% - 3rem) 3rem); transition-delay: 0s; }
+    .links { flex-direction: column; padding: 0; border: 0; background: none; box-shadow: none; }
+    .links a { padding: .5rem 0; font: 400 clamp(2.1rem, 9.5vw, 3rem)/1.15 var(--display); }
+    .links a:hover { background: none; color: var(--berry-deep); }
+    .ask { margin: 0; }
+  }
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const burger = nav.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const main = document.querySelector<HTMLElement>('main');
+  let last = scrollY;
+  const setOpen = (open: boolean) => {
+    nav.dataset.open = String(open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (main) main.inert = open;
+  };
+  burger.addEventListener('click', () => setOpen(nav.dataset.open !== 'true'));
+  nav.addEventListener('click', (e) => { if ((e.target as Element).closest('nav a')) setOpen(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.dataset.open === 'true') { setOpen(false); burger.focus(); } });
+  matchMedia('(min-width: 1081px)').addEventListener('change', () => setOpen(false));
+  addEventListener('scroll', () => {
+    if (nav.dataset.open === 'true') return;
+    const y = scrollY;
+    if (Math.abs(y - last) < 8) return;
+    nav.dataset.hidden = String(y > last && y > 260 && !nav.contains(document.activeElement));
+    last = y;
+  }, { passive: true });
+  nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
+</script>

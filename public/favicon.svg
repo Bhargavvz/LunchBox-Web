@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512">
+  <!-- The Priya LunchBox logo. -->
+  <rect width="32" height="32" rx="9" fill="#A3214F"/>
+  <path d="M12.5 9.2c0-2.3 1.6-3.6 3.5-3.6s3.5 1.3 3.5 3.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="8.5" y="9.6" width="15" height="5" rx="1.8" fill="#FFFFFF"/>
+  <rect x="8.5" y="15.4" width="15" height="5" rx="1.8" fill="#F4A51C"/>
+  <path d="M10 18 C4 13.5 0 10.2 0 5.6 C0 2.4 2.4 0 5.4 0 C7.4 0 9 1.1 10 2.7 C11 1.1 12.6 0 14.6 0 C17.6 0 20 2.4 20 5.6 C20 10.2 16 13.5 10 18 Z" transform="translate(14.2 16.3) scale(0.18)" fill="#A3214F"/>
+  <rect x="8.5" y="21.2" width="15" height="5" rx="1.8" fill="#FFFFFF"/>
+</svg>

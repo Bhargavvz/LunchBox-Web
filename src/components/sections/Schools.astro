@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import school from '~/assets/screens/console-school.png';
+---
+<section class="schools" id="schools">
+  <div class="awning" style="--a:var(--leaf)" aria-hidden="true"></div><div class="awning-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top"><h2>One visit to the gate, not forty</h2><p class="lede">No row of parents with tiffins at noon. Riders arrive at the drop point you agree with us, and your front desk gets one list.</p></div>
+    <figure data-frame><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><Image src={school} alt="School page of the console: today’s incoming lunchboxes by child and class, with a button to confirm each one received" widths={[640, 1000, 1500, 2000]} sizes="(max-width: 1300px) 92vw, 1200px" quality={80} /></figure>
+    <ul class="points">
+      <li><h3>Today’s list, by class</h3><p>Every lunchbox on its way to your school, and which have arrived.</p></li>
+      <li><h3>Tick when it’s in</h3><p>The desk confirms each box with one click, so everyone knows it reached the right hands.</p></li>
+      <li><h3>Notes from home</h3><p>What a parent wants the school to know, such as an allergy, goes to the school and not to the rider.</p></li>
+      <li><h3>Your calendar counts</h3><p>Tell us about a holiday once and that day’s pickups are called off for every family.</p></li>
+    </ul>
+  </div>
+</section>
+<style>
+  .schools { position: relative; background: #fff; padding: clamp(10rem, 16vw, 15rem) 0 clamp(6rem, 10vw, 9rem); overflow: clip; }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; align-items: end; } .lede { font-weight: 600; }
+  figure { margin-top: clamp(2.5rem, 5vw, 4.5rem); border: 5px solid var(--ink); border-radius: 24px; overflow: hidden; background: #fbf6f1; box-shadow: 0 16px 0 var(--leaf); } .bar { display: flex; gap: .5rem; padding: .85rem 1.1rem; background: var(--ink); } .bar i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--pink); } .bar i + i { background: var(--marigold-hot); } .bar i + i + i { background: #7cc48f; }
+  figure :global(img) { width: 100%; }
+  .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(3.5rem, 6vw, 5rem); } .points p { margin-top: .4rem; }
+  @media (max-width: 1000px) { .points { grid-template-columns: 1fr 1fr; } .top { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .points { grid-template-columns: 1fr; } figure { border-radius: 16px; } figure :global(img) { width: 190%; max-width: none; } }
+</style>

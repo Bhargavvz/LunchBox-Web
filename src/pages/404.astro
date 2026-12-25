@@ -1,0 +1,8 @@
+---
+import Page from '~/layouts/Page.astro';
+import Scooter from '~/components/art/Scooter.astro';
+---
+<Page title="Page not found" description="This page does not exist." index={false}>
+  <div class="lost"><div><h1 class="painted">Wrong gate</h1><p class="lede">There is no page at this address. Let’s take you back to the main road.</p><p class="btn-row"><a class="btn" href="/">Go to the home page</a><a class="btn white" href="/contact/">Contact us</a></p></div><Scooter /></div>
+</Page>
+<style>.lost { min-height: 88svh; background: var(--marigold); display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding: 9rem var(--gut) 4rem; } h1 { font-size: clamp(3.4rem, 9vw, 8.5rem); line-height: .92; } .lede { margin: 1.4rem 0 1.8rem; font-weight: 600; } @media (max-width: 860px) { .lost { grid-template-columns: 1fr; } }</style>

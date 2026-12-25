@@ -1,0 +1,19 @@
+---
+import { QUESTIONS } from '~/lib/questions';
+---
+<section class="qs" id="questions">
+  <div class="wrap grid">
+    <div class="stick"><h2>Fair questions, straight answers</h2><p class="lede">Something else on your mind? <a href="/contact/">Write to us</a>.</p></div>
+    <div>{QUESTIONS.map(([q, a]) => <details name="q"><summary><h3>{q}</h3><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24M20 8v24" stroke="currentColor" stroke-width="6" stroke-linecap="round" /></svg></summary><p>{a}</p></details>)}</div>
+  </div>
+</section>
+<style>
+  .qs { background: var(--sky); padding: clamp(6rem, 11vw, 10rem) 0; } .grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem clamp(2.5rem, 7vw, 7rem); align-items: start; }
+  .stick { position: sticky; top: 7rem; } h2 { font-size: clamp(2.6rem, 4.9vw, 4.7rem); } .lede { margin-top: 1.2rem; font-weight: 600; }
+  details { border-bottom: var(--line); interpolate-size: allow-keywords; } details:first-of-type { border-top: var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.35rem .2rem 1.15rem; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+  svg { width: 1.7rem; flex: none; transition: rotate .35s cubic-bezier(.2, .8, .3, 1.4); } details[open] svg { rotate: 135deg; } summary:hover { color: var(--berry-deep); }
+  details p { padding: 0 3.5rem 1.6rem .2rem; max-width: 38em; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; } details[open]::details-content { height: auto; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .stick { position: static; } details p { padding-right: 1rem; } }
+</style>

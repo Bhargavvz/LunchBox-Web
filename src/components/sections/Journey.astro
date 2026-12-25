@@ -1,0 +1,88 @@
+---
+import children from '~/assets/screens/children.png';
+import code from '~/assets/screens/code.png';
+import done from '~/assets/screens/done.png';
+import handover from '~/assets/screens/rider-handover.png';
+import track from '~/assets/screens/track.png';
+import Phone from '~/components/Phone.astro';
+import Building from '~/components/art/Building.astro';
+import School from '~/components/art/School.astro';
+import Scooter from '~/components/art/Scooter.astro';
+import Skyline from '~/components/art/Skyline.astro';
+import Tree from '~/components/art/Tree.astro';
+const steps = [
+  { mins: 8 * 60 + 10, time: '8:10', title: 'Pack it like any other day', text: 'Fill the box your child already loves. Each child gets a mark, two letters and two numbers, and you write it on the lid once.', screen: { src: children, alt: 'Parent app: two children with their school, plan days and the marks KT47 and RM62 to write on the lids', time: '8:10' } },
+  { mins: 10 * 60 + 38, time: '10:38', title: 'Give the rider your code', text: 'The rider matches the mark on the lid, then asks for the six-digit code in your app or scans its QR. Without it, the app won’t confirm the pickup.', screen: { src: code, alt: 'Parent app: a six-digit pickup code and a QR code that refreshes by itself', time: '10:38' } },
+  { mins: 10 * 60 + 52, time: '10:52', title: 'Watch it cross the city', text: 'The lunchbox moves along your map with the minutes left until school. Prefer not to look? An alert arrives at every step.', screen: { src: track, alt: 'Parent app: a map with the rider on the road to school and 14 minutes to go', time: '10:52', crop: 13 } },
+  { mins: 11 * 60 + 46, time: '11:46', title: 'Handed over at the gate', text: 'The rider ticks off every box by its mark and takes a photo at the school. The app checks that the phone really is at the gate.', screen: { src: handover, alt: 'Rider app: four lunchboxes ticked off by mark and name above the handover photo', time: '11:46' } },
+  { mins: 12 * 60 + 15, time: '12:15', title: 'Then the bell rings', text: 'Lunch from home is already waiting. You have seen the time and the photo, and nobody had to leave work to drive a tiffin across town.', screen: { src: done, alt: 'Parent app: both lunchboxes marked as handed over at school at 11:46', time: '12:15' } },
+];
+---
+<section class="journey" id="journey" data-journey>
+  <h2 class="sr">One lunchbox, one morning</h2>
+  <div class="stage">
+    <div class="sun" aria-hidden="true" data-sun></div>
+    <div class="far" aria-hidden="true" data-far><Skyline /></div>
+    <div class="track" aria-hidden="true" data-track>
+      <svg viewBox="0 -560 6400 560" preserveAspectRatio="xMinYMax meet">
+        <Tree x={90} /><Building x={190} w={230} h={300} wall="#A9DCEC" roof="tank" /><Building x={430} w={330} h={330} wall="#F58FB0" kind="home" roof="clothes" />
+        <g class="porch" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round" data-porch><path d="M672-52c0-24 38-24 38 0" fill="none" /><rect x="662" y="-54" width="58" height="18" rx="6" fill="var(--berry)" /><rect x="662" y="-36" width="58" height="18" rx="6" fill="var(--marigold-hot)" /><rect x="662" y="-18" width="58" height="18" rx="6" fill="var(--berry)" /></g>
+        <Building x={775} w={210} h={400} wall="#fff" roof="plants" /><Tree x={1060} kind="lamp" /><Tree x={1160} kind="palm" /><Building x={1250} w={300} h={230} wall="#FFD680" kind="shop" sign="CHAI" awning={['var(--leaf)', '#fff']} roof="plants" />
+        <Building x={1560} w={260} h={360} wall="#BFE3C6" roof="dish" /><Building x={1830} w={320} h={236} wall="#fff" kind="shop" sign="किराना" roof="tank" /><Tree x={2230} s={1.05} /><Tree x={2370} kind="lamp" />
+        <Building x={2440} w={220} h={420} wall="#F58FB0" roof="tank" /><Building x={2670} w={300} h={300} wall="#A9DCEC" roof="clothes" /><Building x={2980} w={290} h={226} wall="#BFE3C6" kind="shop" sign="फूल" awning={['var(--blue)', '#fff']} />
+        <Tree x={3340} kind="palm" /><Tree x={3440} s={.85} /><Building x={3520} w={330} h={340} wall="#fff" roof="plants" /><Building x={3860} w={300} h={232} wall="#FFD680" kind="shop" sign="BOOKS" awning={['var(--berry)', '#fff']} roof="tank" /><Tree x={4240} kind="lamp" />
+        <Tree x={4340} /><Tree x={4500} s={.8} /><School x={4620} /><Tree x={5470} /><Tree x={5600} kind="palm" /><Building x={5690} w={300} h={330} wall="#A9DCEC" roof="plants" /><Building x={6000} w={300} h={400} wall="#F58FB0" roof="dish" />
+      </svg>
+    </div>
+    <div class="road" aria-hidden="true"><i data-dashes></i></div>
+    <div class="rider" aria-hidden="true" data-rider><Scooter /></div>
+    <div class="wrap inside">
+      <div class="clock" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="106" cy="108" r="86" fill="var(--ink)" /><circle cx="98" cy="98" r="86" fill="#fff" stroke="var(--ink)" stroke-width="8" />
+          {Array.from({ length: 12 }, (_, i) => <path d="M98 24v12" transform={`rotate(${i * 30} 98 98)`} stroke="var(--ink)" stroke-width={i % 3 ? 5 : 9} stroke-linecap="round" />)}
+          <path d="M98 98V58" stroke="var(--ink)" stroke-width="11" stroke-linecap="round" data-hour /><path d="M98 98V38" stroke="var(--berry)" stroke-width="7" stroke-linecap="round" data-minute /><circle cx="98" cy="98" r="8" fill="var(--ink)" /></svg>
+        <span data-digits>8:10</span>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li data-step data-mins={s.mins}><p class="t"><span class="sr">At </span>{s.time}</p><h3>{s.title}</h3><p class="lede">{s.text}</p><div class="mini"><Phone screens={[s.screen]} /></div>{i === 3 && <p class="note">This one is the rider’s screen.</p>}</li>
+        ))}
+      </ol>
+      <div class="big" data-big aria-hidden="true"><Phone screens={steps.map((s) => ({ ...s.screen, alt: '' }))} sizes="(max-width: 900px) 58vw, 24vw" /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .journey { position: relative; background: #ffc9d8; padding: 9rem 0 5rem; }
+  .steps h3 { font: 400 clamp(2.3rem, 4.7vw, 4.5rem)/1 var(--display); }
+  .steps .lede { margin-top: 1.1rem; max-width: 25em; font-weight: 600; } .note { margin-top: .8rem; font-size: 1rem; font-weight: 600; opacity: .8; } .t { font: 700 1.9rem/1 var(--head); color: var(--berry); margin-bottom: .7rem; }
+  .steps { display: grid; gap: 5rem; } .mini { width: min(18rem, 74vw); margin-top: 2rem; }
+  .sun, .far, .track, .road, .rider, .clock, .big { display: none; }
+  @media (min-width: 901px) {
+    :global(html:not(.motion)) .steps li { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto auto auto 1fr; column-gap: 3rem; }
+    :global(html:not(.motion)) .steps li > * { grid-column: 1; } :global(html:not(.motion)) .steps li > .mini { grid-area: 1 / 2 / span 5; margin-top: 0; }
+  }
+
+  :global(.motion) .journey { height: 620vh; padding: 0; }
+  :global(.motion) .journey .stage { --road: clamp(3.8rem, 9.5svh, 6rem); position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--sky-now, #ffc9d8); }
+  :global(.motion) .journey :is(.far, .track, .road, .rider, .sun, .big) { display: block; }
+  :global(.motion) .mini { display: none; }
+  .sun { position: absolute; left: 50%; top: 100%; width: clamp(7rem, 15vw, 14rem); aspect-ratio: 1; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 0 1.6rem rgb(255 224 138 / .35), 0 0 0 4rem rgb(255 224 138 / .2); }
+  .far { position: absolute; left: 0; bottom: var(--road); width: 170vw; height: 46svh; color: var(--berry-deep); opacity: .13; } .far :global(svg) { width: 100%; height: 100%; }
+  .track { position: absolute; left: 0; bottom: calc(var(--road) - 3px); height: clamp(9.5rem, 34svh, 21rem); aspect-ratio: 6400 / 560; will-change: transform; } .track svg { width: 100%; height: 100%; max-width: none; overflow: visible; }
+  .road { position: absolute; inset: auto 0 0; height: var(--road); background: linear-gradient(#cdbfc4 0 13%, var(--ink) 13% 17%, #56333f 17%); overflow: hidden; }
+  .road i { position: absolute; left: 0; top: 56%; width: calc(100% + 232px); height: 7px; background: repeating-linear-gradient(90deg, var(--marigold-hot) 0 58px, transparent 58px 116px); }
+  .rider { position: absolute; left: 0; bottom: calc(var(--road) * .34); width: clamp(8.5rem, 27svh, 17rem); }
+  :global(.motion) .inside { position: relative; height: 100%; display: grid; grid-template-columns: 1.35fr 1fr; align-items: start; padding-top: clamp(6.6rem, 13svh, 8.5rem); }
+  :global(.motion) .clock { display: flex; align-items: center; gap: 1.1rem; grid-area: 1 / 1; } .clock svg { width: clamp(4.4rem, 12svh, 7rem); } .clock span { font: 700 clamp(3rem, 9svh, 5rem)/1 var(--head); padding-top: .1em; font-variant-numeric: tabular-nums; }
+  :global(.motion) .steps { position: relative; display: block; grid-area: 1 / 1; margin-top: clamp(6rem, 16svh, 9.2rem); } :global(.motion) .steps li { position: absolute; inset: 0 auto auto 0; width: min(36rem, 100%); } :global(.motion) .steps li + li { visibility: hidden; }
+  :global(.motion) .steps .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .big { grid-area: 1 / 2; justify-self: center; width: min(22rem, 38svh, 100%); z-index: 2; }
+  @media (max-width: 900px) {
+    :global(.motion) .journey { height: 560vh; }
+    :global(.motion) .inside { display: block; padding-top: 5.8rem; }
+    .clock svg { width: 3.4rem; } .clock span { font-size: 2.5rem; } :global(.motion) .clock { gap: .7rem; }
+    :global(.motion) .steps { margin-top: .9rem; height: 11.6rem; } .steps h3 { font-size: clamp(1.75rem, 8vw, 2.6rem); } :global(.motion) .steps .lede { font-size: 1.02rem; line-height: 1.42; margin-top: .5rem; } :global(.motion) .note { display: none; }
+    .big { margin: .4rem 0 0 auto; width: min(53vw, 27svh); } .track { height: 25svh; } .rider { width: min(41vw, 11rem); }
+  }
+</style>

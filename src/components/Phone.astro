@@ -1,0 +1,27 @@
+---
+/** A phone drawn in the site's own line, holding one or more real app screens (sample data). */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { screens: { src: ImageMetadata; alt: string; time?: string; dark?: boolean; crop?: number }[]; class?: string; sizes?: string; eager?: boolean }
+const { screens, class: cls, sizes = '(max-width: 700px) 60vw, 320px', eager = false } = Astro.props;
+---
+<div class:list={['phone', cls]}>
+  <div class="glass">
+    {screens.map((s) => (
+      <div class:list={['screen', { dark: s.dark }]} data-screen>
+        <div class="status" aria-hidden="true"><span>{s.time ?? '10:30'}</span><i></i></div>
+        <Image src={s.src} alt={s.alt} widths={[320, 480, 640, 780]} sizes={sizes} quality={82} loading={eager ? 'eager' : 'lazy'} decoding="async" style={s.crop ? `margin-top:-${s.crop}%` : undefined} />
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .phone { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 390 / 838; }
+  .glass { position: absolute; inset: 0; border: 2.6cqw solid var(--ink); border-radius: 12.5cqw; background: var(--ink); overflow: hidden; box-shadow: 3.2cqw 4cqw 0 rgb(42 15 29 / .3); }
+  .screen { position: absolute; inset: 0; background: #fbf6f1; border-radius: 9.5cqw; overflow: hidden; }
+  .screen.dark { background: #1a0a12; color: #fff; }
+  .status { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; height: 9cqw; padding: 1.4cqw 7cqw 0; font: 600 4.2cqw/1 var(--body); background: inherit; }
+  .status::before { content: ''; position: absolute; left: 50%; top: 2.6cqw; width: 5cqw; height: 5cqw; translate: -50% 0; border-radius: 50%; background: var(--ink); }
+  .status i { width: 6.4cqw; height: 3cqw; border: .5cqw solid currentColor; border-radius: 1cqw; background: linear-gradient(90deg, currentColor 70%, transparent 0) content-box; padding: .35cqw; }
+  .screen :global(img) { width: 100%; display: block; }
+</style>
