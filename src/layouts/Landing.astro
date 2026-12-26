@@ -1,0 +1,48 @@
+---
+/** Frame for the parent, school and rider pages: marigold head with a drawing (slot "art"), then sections. */
+import Base from './Base.astro';
+import { breadcrumbs } from '~/lib/schema';
+interface Props { title: string; description: string; crumb: string; heading: string; schema?: object[] }
+const { title, description, crumb, heading, schema = [] } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+---
+<Base title={`${title} | Priya LunchBox`} description={description} schema={[breadcrumbs(crumb, url), ...schema]}>
+  <div class="landing">
+    <header class="top">
+      <div class="wrap duo">
+        <div>
+          <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">{crumb}</li></ol></nav>
+          <h1 class="painted">{heading}</h1>
+          <slot name="intro" />
+        </div>
+        <div class="art"><slot name="art" /></div>
+      </div>
+    </header>
+    <slot />
+  </div>
+</Base>
+<style is:global>
+  .landing .top { background: var(--marigold); border-bottom: var(--line); padding: 8.5rem 0 clamp(3rem, 6vw, 5rem); overflow: clip; }
+  .landing .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .landing .crumbs { display: flex; flex-wrap: wrap; font-weight: 600; margin-bottom: 1.3rem; }
+  .landing .crumbs li + li::before { content: '/'; margin: 0 .6rem; }
+  .landing .crumbs a { text-underline-offset: 3px; }
+  .landing h1 { font-size: clamp(2.7rem, 5.6vw, 5.2rem); line-height: 1; text-wrap: balance; }
+  .landing .top .lede { margin: 1.4rem 0 1.7rem; font-weight: 600; }
+  .landing .band { padding: clamp(4.5rem, 9vw, 8rem) 0; background: #fff; }
+  .landing .band.sky { background: var(--sky); } .landing .band.pale { background: var(--pink-pale); }
+  .landing .band.plum { background: var(--ink); color: #fff; }
+  .landing h2 { font-size: clamp(2.3rem, 4.6vw, 4.1rem); line-height: 1.02; max-width: 15em; }
+  .landing h2 + .lede { margin-top: 1.2rem; }
+  .landing .lined { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); margin-top: 2.6rem; }
+  .landing .lined > * { border-top: var(--line); padding: 1.2rem 0 1.8rem; }
+  .landing .plum .lined > * { border-color: var(--marigold-hot); }
+  .landing .lined dt { font: 700 1.6rem/1.15 var(--head); } .landing .lined dd { margin-top: .35rem; max-width: 34em; }
+  .landing .steps { counter-reset: s; display: grid; gap: 1.9rem; margin-top: 2.4rem; }
+  .landing .steps li { counter-increment: s; display: grid; grid-template-columns: 3.4rem 1fr; gap: 0 1.2rem; }
+  .landing .steps li::before { content: counter(s); font: 400 3.2rem/.95 var(--display); color: var(--berry); }
+  .landing .steps li > div > p { margin-top: .3rem; max-width: 34em; }
+  .landing .band a:not(.btn) { color: var(--berry-deep); font-weight: 600; text-underline-offset: 3px; }
+  .landing .plum a:not(.btn) { color: var(--marigold-hot); }
+  @media (max-width: 860px) { .landing .duo, .landing .lined { grid-template-columns: 1fr; } .landing .top .art { max-width: 20rem; } }
+</style>

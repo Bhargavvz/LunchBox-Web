@@ -1,0 +1,41 @@
+---
+import route from '~/assets/screens/rider-route.png';
+import Closing from '~/components/Closing.astro';
+import Faq from '~/components/Faq.astro';
+import Phone from '~/components/Phone.astro';
+import Scooter from '~/components/art/Scooter.astro';
+import Landing from '~/layouts/Landing.astro';
+import { MAILBOXES, mailto, SERVICE_CITY } from '~/lib/brand';
+const steps = [
+  ['Open your route', 'Your stops are already in order. Each one opens in Google Maps with one tap.'],
+  ['Collect the lunchboxes', 'Match the mark on the lid, then enter the family’s code or scan it.'],
+  ['Ride to school', 'Lunchboxes travel in closed bags. You never open one.'],
+  ['Hand over and take a photo', 'Tick off each box at the school’s drop point and take the handover photo.'],
+];
+const need = [
+  ['Our team’s approval', 'You can use the rider app once our operations team has approved you.'],
+  ['Papers for your vehicle', 'For a motor vehicle: a valid driving licence, registration and insurance.'],
+  ['Care on the road', 'Follow traffic rules. If something goes wrong, the SOS button goes straight to our control room.'],
+  ['Respect for families', 'Names, addresses and photos in the app are for today’s delivery only. Don’t copy, keep or share them.'],
+];
+const faq: [string, string][] = [
+  ['How will I know what I earned?', 'The app shows your earnings by day and by month, what each day’s pay is made of, and every payout.'],
+  ['What if there is no signal?', 'Pickups and handovers are kept on your phone and sent when the network is back.'],
+  ['What if my vehicle breaks down?', 'Another rider nearby takes over. One of you shows a code, the other enters it and counts the boxes.'],
+  ['Is my location always shared?', 'No. The app shares it while your route is active, for deliveries and safety only.'],
+  ['What about pay and shifts?', `Write to ${MAILBOXES.riders.address} and ask. Tell us your area and what you ride.`],
+];
+---
+<Landing title={`Ride With Us: School Lunch Delivery in ${SERVICE_CITY}`} crumb="For riders" heading="Carry lunch to school, one calm morning at a time"
+  description={`Deliver home-packed school lunches in ${SERVICE_CITY} with Priya LunchBox. See how a rider’s morning works, what you need to join and how to ask about shifts and pay.`}>
+  <Fragment slot="intro"><p class="lede">Collect lunchboxes from homes and hand them over at school before the bell. We are starting in {SERVICE_CITY}.</p><p class="btn-row"><a class="btn" href={mailto('riders', 'Riding with Priya LunchBox')}>Ask about riding with us</a></p></Fragment>
+  <Scooter slot="art" />
+  <section class="band"><div class="wrap duo">
+    <div><h2>A morning on the road</h2><ol class="steps">{steps.map(([a, b]) => <li><div><h3>{a}</h3><p>{b}</p></div></li>)}</ol></div>
+    <div class="phone-spot"><Phone screens={[{ src: route, alt: 'Rider app, today’s route: four stops in order on a map, with the shift’s distance and time', time: '10:40' }]} /></div>
+  </div></section>
+  <section class="band plum on-dark"><div class="wrap"><h2>What you need to join</h2><dl class="lined">{need.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="more">The full rules for riders are in our <a href="/terms/">terms of service</a>.</p></div></section>
+  <Faq items={faq} />
+  <Closing heading="Ready to ride?" href={mailto('riders', 'Riding with Priya LunchBox')} action="Email the rider team">Write to {MAILBOXES.riders.address} with your name, your area and what you ride.</Closing>
+</Landing>
+<style>.phone-spot { width: min(100%, 19rem); justify-self: center; } .more { margin-top: 1rem; }</style>

@@ -1,0 +1,70 @@
+---
+import track from '~/assets/screens/track.png';
+import Closing from '~/components/Closing.astro';
+import Faq from '~/components/Faq.astro';
+import Phone from '~/components/Phone.astro';
+import Scooter from '~/components/art/Scooter.astro';
+import Landing from '~/layouts/Landing.astro';
+import { SERVICE_CITY, SUPPORT_HOURS } from '~/lib/brand';
+import { service } from '~/lib/schema';
+const steps = [
+  ['Cook and pack', 'Use the lunchbox your child already has. In the app each child gets a mark, two letters and two numbers, which you write on the lid once.'],
+  ['Hand it over at your door', 'The rider comes mid-morning, matches the mark and asks for the pickup code in your app. No code, no pickup.'],
+  ['Follow it to school', 'See the lunchbox on a map while it is on the way, or wait for the alerts: on the way, collected, at the school.'],
+  ['See the handover', 'The rider hands the box over at the point agreed with the school and takes a photo. The school passes it to your child.'],
+];
+const changes = [
+  ['Your child is staying home', 'Mark a leave day until 9 pm the evening before and no rider comes. Leave days are not refunded, so pick the weekdays that suit you when you start a plan.'],
+  ['The school is closed', 'There is no delivery on school holidays. You don’t need to mark them yourself.'],
+  ['Nobody answers the door', 'The rider waits a few minutes, then has to go so that other lunches are not late. You get an alert, and there is no delivery that day.'],
+  ['The scooter breaks down', 'Another rider nearby takes over the boxes with a code, and you keep watching the same map.'],
+  ['The lunchbox will be late', 'Traffic and weather can cause delays. If a box will not arrive, we tell you in the app so that you can arrange something else.'],
+  ['A lunchbox is lost or damaged', 'Tell us in the app, under Help & support, within 48 hours.'],
+];
+const compare = [
+  ['Who cooks', 'You do, at home', 'The service’s kitchen'],
+  ['What your child eats', 'Whatever you packed', 'The menu of the day'],
+  ['Whose lunchbox', 'Your child’s own', 'Usually the service’s'],
+  ['What you pay for', 'The ride to school', 'The food and its delivery'],
+];
+const faq: [string, string][] = [
+  [`Is it running in my part of ${SERVICE_CITY}?`, `We are starting in ${SERVICE_CITY} one school at a time, and we are not open everywhere. Tell us your school and area: where families ask is where we go first.`],
+  ['Can a grandparent or helper hand over the box?', 'Yes. Anyone at home can do it, as long as they have the pickup code.'],
+  ['I have two children at different schools. Does that work?', 'Yes. Each child has their own lunchbox mark, code, plan and map.'],
+  ['What will it cost?', 'Prices will be in the app when we open. You choose a monthly or quarterly plan and see the full price before you pay. It never renews by itself.'],
+  ['When can I talk to someone?', `Our support team answers ${SUPPORT_HOURS.label}, India time.`],
+];
+---
+<Landing title={`School Lunchbox Delivery in ${SERVICE_CITY}`} crumb="School lunch delivery" heading={`School lunch delivery in ${SERVICE_CITY}, from your own kitchen`}
+  description={`Cook lunch at home and have it collected from your door and handed over at your child’s school in ${SERVICE_CITY}. How pickup works, what to pack and what to expect.`} schema={[service]}>
+  <Fragment slot="intro"><p class="lede">You cook. A rider collects the lunchbox from your door and takes it to your child’s school before lunch. We are starting in {SERVICE_CITY}, and the app is coming to Google Play.</p><p class="btn-row"><a class="btn" href="/#ask">Ask for your school</a></p></Fragment>
+  <Scooter slot="art" />
+  <section class="band"><div class="wrap duo">
+    <div><h2>How lunch gets from home to school</h2><ol class="steps">{steps.map(([a, b]) => <li><div><h3>{a}</h3><p>{b}</p></div></li>)}</ol></div>
+    <div class="phone-spot"><Phone screens={[{ src: track, alt: 'Parent app: a map with the rider on the road to school and 14 minutes to go', time: '10:52', crop: 13 }]} /></div>
+  </div></section>
+  <section class="band pale"><div class="wrap">
+    <h2>What to pack, and what to leave out</h2><p class="lede">Lunchboxes travel together in closed bags. We don’t heat or cool them, so pack food that stays good until lunch.</p>
+    <dl class="lined">
+      <div><dt>Goes in the bag</dt><dd>Food, drinks and cutlery, in a lunchbox that closes tightly, with your child’s name and mark on it.</dd></div>
+      <div><dt>Stays at home</dt><dd>Money, valuables, medicines and glass that can break.</dd></div>
+      <div><dt>If your child has an allergy</dt><dd>Add a note in the app that only the school sees. If the allergy is severe, tell the school directly as well.</dd></div>
+      <div><dt>What we do with the food</dt><dd>Nothing. We never open the box, and we don’t cook, check or change what is in it.</dd></div>
+    </dl>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Is this a tiffin service?</h2><p class="lede">Not quite. A tiffin service usually cooks for you. We carry the lunch you cooked.</p>
+    <table><thead><tr><td></td><th scope="col">Priya LunchBox</th><th scope="col">A typical tiffin service</th></tr></thead><tbody>{compare.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
+  </div></section>
+  <section class="band plum on-dark"><div class="wrap">
+    <h2>When the day changes</h2><dl class="lined">{changes.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </div></section>
+  <Faq items={faq} />
+  <Closing heading="Is your school next?" href="/#ask" action="Ask for your school">Tell us which school and roughly how many lunches. Work at a school? See <a href="/schools/">how it works for schools</a>.</Closing>
+</Landing>
+<style>
+  .phone-spot { width: min(100%, 19rem); justify-self: center; }
+  table { width: 100%; margin-top: 2.6rem; border-collapse: collapse; text-align: left; } th, td { padding: 1rem 1rem .9rem 0; border-bottom: var(--line); vertical-align: top; }
+  th { font: 700 1.35rem/1.2 var(--head); } thead th { font-size: 1.6rem; } thead th:nth-child(2) { color: var(--berry); } tbody td:nth-child(2) { font-weight: 600; }
+  @media (max-width: 560px) { th { font-size: 1.15rem; } thead th { font-size: 1.25rem; } td { font-size: 1.02rem; line-height: 1.45; } }
+</style>

@@ -1,0 +1,9 @@
+---
+interface Props { heading: string; href: string; action: string }
+const { heading, href, action } = Astro.props;
+---
+<section class="close on-dark"><div class="wrap"><h2 class="painted">{heading}</h2><p class="lede"><slot /></p><p class="btn-row"><a class="btn gold" href={href}>{action}</a></p></div></section>
+<style>
+  .close { background: var(--berry); color: #fff; padding: clamp(4.5rem, 9vw, 8rem) 0; }
+  .close h2 { --d: var(--marigold); font-size: clamp(2.8rem, 6.4vw, 5.8rem); } .lede { margin: 1.4rem 0 1.8rem; }
+</style>

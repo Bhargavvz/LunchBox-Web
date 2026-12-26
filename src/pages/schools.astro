@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import consoleSchool from '~/assets/screens/console-school.png';
+import Closing from '~/components/Closing.astro';
+import Faq from '~/components/Faq.astro';
+import School from '~/components/art/School.astro';
+import Tree from '~/components/art/Tree.astro';
+import Landing from '~/layouts/Landing.astro';
+import { SERVICE_CITY } from '~/lib/brand';
+const steps = [
+  ['Agree on a drop point', 'You decide with us where riders hand over the lunchboxes, such as the front desk or the main gate.'],
+  ['Share your holidays', 'Tell us once, and that day’s pickups are called off for every family.'],
+  ['Tick off the boxes', 'The desk sees today’s list by child and class, and confirms each box with one click.'],
+  ['Pass lunch on your way', 'Once the boxes are handed over, your school gives them to the children under its own rules.'],
+];
+const sees = [
+  ['What your desk sees', 'Which lunchboxes are arriving today, the child and class each one is for, and any note the parent left for the school.'],
+  ['What it does not see', 'Where a lunchbox came from. Home addresses and parents’ phone numbers are not on the school’s screen.'],
+  ['Allergy notes', 'They go to the school and never to the rider. We also ask parents of a child with a severe allergy to tell you directly.'],
+  ['A record of each handover', 'The rider ticks off every box and takes a photo at the handover, which parents can see in their app.'],
+];
+const faq: [string, string][] = [
+  ['Who is responsible for the food?', 'The parents. They cook and pack it. We carry the closed lunchbox and never open it.'],
+  ['Who are the riders?', 'Our operations team approves every rider before they can carry a lunchbox. Riders must have a valid licence, registration and insurance for a motor vehicle.'],
+  ['When do lunchboxes arrive?', 'They leave homes mid-morning so that they reach you before the lunch bell.'],
+  ['What if a parent asks before we have joined?', `Write to us, or ask the parent to. We are starting in ${SERVICE_CITY} one school at a time, and requests help us decide where to go next.`],
+];
+---
+<Landing title={`Lunchbox Delivery for Schools in ${SERVICE_CITY}`} crumb="For schools" heading="Lunch from every home, at one drop point"
+  description={`Fewer parents at the gate at lunchtime. Priya LunchBox brings home-packed lunches to one agreed drop point at your ${SERVICE_CITY} school, with a list for the front desk.`}>
+  <Fragment slot="intro"><p class="lede">Riders bring home-packed lunchboxes to the place you choose, and your front desk gets one list. We are starting with schools in {SERVICE_CITY}.</p><p class="btn-row"><a class="btn" href="/#ask">Bring it to your school</a></p></Fragment>
+  <svg slot="art" viewBox="-130 -500 1010 510" aria-hidden="true"><Tree x={-50} s={.9} /><School x={0} /><Tree x={820} s={.8} /></svg>
+  <section class="band"><div class="wrap duo">
+    <div><h2>How it fits into your morning</h2><ol class="steps">{steps.map(([a, b]) => <li><div><h3>{a}</h3><p>{b}</p></div></li>)}</ol></div>
+    <figure><Image src={consoleSchool} alt="School page of the console: today’s incoming lunchboxes by child and class, with a button to confirm each one received" widths={[640, 1000, 1500]} sizes="(max-width: 860px) 92vw, 40vw" quality={80} /><figcaption>The real screen, filled with a made-up school and families.</figcaption></figure>
+  </div></section>
+  <section class="band plum on-dark"><div class="wrap"><h2>What your school sees, and what it doesn’t</h2><dl class="lined">{sees.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <Faq items={faq} />
+  <Closing heading="Talk to us about your school" href="/#ask" action="Write to us">Tell us the school, the area and roughly how many children bring lunch from home. Parents can read about <a href="/school-lunch-delivery-hyderabad/">school lunch delivery in {SERVICE_CITY}</a>.</Closing>
+</Landing>
+<style>
+  figure :global(img) { width: 100%; border: 5px solid var(--ink); border-radius: 18px; box-shadow: 0 12px 0 var(--leaf); } figcaption { margin-top: 1.6rem; font-size: 1rem; }
+</style>

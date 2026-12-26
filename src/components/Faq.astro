@@ -1,0 +1,16 @@
+---
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<section class="band sky">
+  <div class="wrap grid">
+    <div><h2>Good to know</h2><p class="lede">There are more answers <a href="/#questions">on the home page</a>, or you can <a href="/contact/">write to us</a>.</p></div>
+    <dl>{items.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 2.5rem clamp(2.5rem, 7vw, 7rem); align-items: start; }
+  dl > div { border-top: var(--line); padding: 1.2rem 0 1.6rem; } dl > div:last-child { border-bottom: var(--line); }
+  dt { font: 700 1.6rem/1.15 var(--head); } dd { margin-top: .35rem; max-width: 38em; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

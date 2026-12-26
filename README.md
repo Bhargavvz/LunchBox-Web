@@ -17,6 +17,9 @@ Uses Node 26 and pnpm 9. Add packages with `pnpm add -w <name>`.
 | A section of the home page | `src/components/sections/` |
 | The questions and answers | `src/lib/questions.ts` |
 | Mailboxes, support hours, city | `src/lib/brand.ts` |
+| The list of pages (sitemap, footer, XML sitemap) | `src/lib/pages.ts` |
+| The parent, school and rider pages | `src/pages/school-lunch-delivery-hyderabad.astro`, `schools.astro`, `riders.astro` |
+| Business details for search engines | `src/lib/schema.ts` |
 | Privacy policy, terms, account deletion | `src/legal/` |
 | Colours, buttons, lettering | `src/styles/global.css` |
 | Animation | `src/scripts/home.ts` |

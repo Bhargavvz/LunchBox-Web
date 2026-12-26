@@ -1,0 +1,58 @@
+---
+import Building from '~/components/art/Building.astro';
+import School from '~/components/art/School.astro';
+import Tree from '~/components/art/Tree.astro';
+import Page from '~/layouts/Page.astro';
+import { PAGE_GROUPS, PAGES } from '~/lib/pages';
+// Stop the build if a page is missing from the list, or the list names a page that is gone.
+const files = ['./sitemap.astro', ...Object.keys(import.meta.glob(['./*.astro', '!./sitemap.astro']))].map((f) => f.slice(2, -6)).filter((n) => n !== '404').map((n) => (n === 'index' ? '/' : `/${n}/`));
+const wrong = [...files.filter((f) => !PAGES.some((p) => p.path === f)), ...PAGES.map((p) => p.path).filter((p) => !files.includes(p))];
+if (wrong.length) throw new Error(`src/lib/pages.ts and src/pages do not match: ${wrong.join(', ')}`);
+---
+<Page title="Sitemap" description="Every page of the Priya LunchBox website on one map: for parents, schools and riders, plus contact details, privacy and terms.">
+  <header class="page-head"><h1 class="painted">Sitemap</h1><p>Every page on one road, from your kitchen to the school gate.</p></header>
+  <div class="map">
+    <svg class="house" viewBox="-20 -420 370 420" aria-hidden="true"><Building x={0} w={330} h={330} wall="#F58FB0" kind="home" roof="clothes" /></svg>
+    <ol class="stops">
+      {PAGE_GROUPS.map((g) => (
+        <li class={g.id}>
+          <h2>{g.title}</h2>
+          <ul class="links">
+            {g.pages.map((p) => (
+              <li>
+                {p.path === Astro.url.pathname ? <span class="name" aria-current="page">{p.label}</span> : <a class="name" href={p.path}>{p.label}</a>}
+                <p>{p.about}</p>
+                {p.parts && <ul class="parts">{p.parts.map(([label, id]) => <li><a href={`${p.path}#${id}`}>{label}</a></li>)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <svg class="school" viewBox="-130 -500 1010 500" aria-hidden="true"><Tree x={-50} s={.9} /><School x={0} /><Tree x={820} s={.8} /></svg>
+  </div>
+</Page>
+<style>
+  .map { --road: 4.6rem; max-width: calc(74rem + 2 * var(--gut)); margin-inline: auto; padding: clamp(3rem, 6vw, 5rem) var(--gut) 0; }
+  .house { width: 11rem; margin-inline: auto; } .school { width: min(100%, 30rem); margin-inline: auto; }
+  .stops { position: relative; display: grid; gap: 3.5rem; padding: 4rem 0; }
+  /* The road, with its dashed centre line. */
+  .stops::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: var(--road); translate: -50% 0; background: linear-gradient(var(--marigold-hot) 0 58%, transparent 0) 50% 0 / 6px 3.6rem repeat-y, #56333f; border-inline: 5px solid var(--ink); }
+  .stops > li { --c: var(--berry); --t: #fff; position: relative; width: calc(50% - var(--road) / 2); padding-right: clamp(2rem, 5vw, 4.5rem); }
+  .stops > li:nth-child(even) { margin-left: auto; padding: 0 0 0 clamp(2rem, 5vw, 4.5rem); }
+  .stops > .who { --c: var(--leaf); } .stops > .help { --c: var(--marigold-hot); --t: var(--ink); } .stops > .print { --c: var(--blue); }
+  /* Each group hangs from a painted sign on a post by the road. */
+  h2 { position: relative; width: fit-content; padding: .75rem 1.3rem .5rem; background: var(--c); color: var(--t); border: var(--line); border-radius: 12px; font: 700 1.9rem/1.05 var(--head); letter-spacing: 0; box-shadow: 0 5px 0 var(--ink); }
+  .stops > li:nth-child(odd) h2 { margin-left: auto; }
+  h2::after { content: ''; position: absolute; top: 50%; left: 100%; width: clamp(2rem, 5vw, 4.5rem); height: 6px; background: var(--ink); }
+  .stops > li:nth-child(even) h2::after { left: auto; right: 100%; }
+  .links { margin-top: 1.2rem; } .links > li { padding: 1rem 0; } .links > li + li { border-top: var(--line); }
+  .name { font: 700 1.6rem/1.15 var(--head); text-underline-offset: 4px; text-decoration-thickness: 2px; } a.name { color: var(--berry-deep); } a.name:hover { color: var(--berry); text-decoration-thickness: 4px; }
+  .links p { margin-top: .2rem; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0 1.2rem; margin-top: .7rem; } .parts a { display: block; padding: .4rem 0; text-underline-offset: 3px; } .parts a:hover { color: var(--berry); }
+  @media (max-width: 760px) {
+    .map { --road: 2.6rem; } .stops { padding: 2.5rem 0; gap: 2.5rem; } .stops::before { left: 0; translate: 0; } .house { width: 8rem; margin-left: 0; }
+    .stops > li, .stops > li:nth-child(even) { width: auto; margin: 0; padding: 0 0 0 calc(var(--road) + 1.6rem); }
+    .stops > li:nth-child(odd) h2 { margin-left: 0; } h2::after, .stops > li:nth-child(even) h2::after { left: auto; right: 100%; width: 1.6rem; }
+  }
+</style>

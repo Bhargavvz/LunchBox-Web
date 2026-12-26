@@ -12,6 +12,7 @@ import Tree from '~/components/art/Tree.astro';
   <div class="far" aria-hidden="true" data-depth=".18"><Skyline /></div>
   <div class="wrap copy">
     <h1 class="painted" data-title>Beat the <br />lunch bell</h1>
+    <p class="what" data-rise>School lunch delivery in {SERVICE_CITY}</p>
     <p class="lede" data-rise>You cook lunch at home. Our rider collects it from your door and hands it over at your child’s school before the bell rings. You can follow it the whole way.</p>
     <div class="btn-row" data-rise><a class="btn" href="#ask">Ask for your school</a><a class="btn white" href="#journey">Follow a lunchbox</a><p class="where">Starting in {SERVICE_CITY}. <br />Coming to Google Play.</p></div>
   </div>
@@ -30,14 +31,16 @@ import Tree from '~/components/art/Tree.astro';
   <button class="tiffin" type="button" aria-label="Open the lunchbox" data-mascot><Mascot /></button>
 </section>
 <style>
-  .hero { --road: clamp(5.2rem, 11svh, 7rem); position: relative; isolation: isolate; min-height: max(100svh, 44rem); overflow: clip; background: var(--marigold); padding-bottom: calc(var(--road) + clamp(7rem, 18.5svh, 14rem)); }
+  .hero { --road: clamp(5.2rem, 11svh, 7rem); position: relative; isolation: isolate; min-height: max(100svh, 44rem); overflow: clip; background: var(--marigold); padding-bottom: calc(var(--road) + clamp(7rem, 18.5svh, 14rem) - .6rem); }
   .rays { position: absolute; left: 70%; bottom: 12%; width: 260vmax; aspect-ratio: 1; translate: -50% 50%; z-index: -4; background: repeating-conic-gradient(#f9b63f 0 7.5deg, transparent 7.5deg 15deg); -webkit-mask: radial-gradient(#000 12%, transparent 62%); mask: radial-gradient(#000 12%, transparent 62%); animation: turn 160s linear infinite; }
   @keyframes turn { to { rotate: 360deg; } }
   .far { position: absolute; inset: auto -4% calc(var(--road) - 4px); height: clamp(15rem, 48svh, 30rem); color: #e48f10; z-index: -3; } .far :global(svg) { width: 100%; height: 100%; }
   .copy { position: relative; z-index: 1; padding-top: clamp(6.4rem, 12.6svh, 9.5rem); }
   h1 { font-size: clamp(4rem, min(13.6vw, 20.5svh), 15rem); line-height: .87; letter-spacing: -.012em; margin-left: -.03em; white-space: nowrap; }
-  .lede { max-width: 30em; margin-top: clamp(1.2rem, 2.8svh, 2.2rem); font-weight: 600; }
-  .btn-row { margin-top: 1.3rem; }
+  /* Fits in the space the paragraph already had, so the street below stays where it is. */
+  .what { margin-top: clamp(.5rem, 1.6svh, 1.2rem); font: 700 1.4rem/1 var(--head); }
+  .lede { max-width: 30em; margin-top: .1rem; font-weight: 600; }
+  .btn-row { margin-top: .9rem; }
   .btn-row { align-items: center; } .where { font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin-left: .4rem; }
   .street { position: absolute; inset: auto 0 calc(var(--road) - 3px); height: clamp(8rem, 21svh, 15rem); z-index: -2; } .street svg { width: 100%; height: 100%; overflow: visible; }
   .road { position: absolute; inset: auto 0 0; height: var(--road); z-index: -1; background: linear-gradient(#cdbfc4 0 13%, var(--ink) 13% 17%, #56333f 17%); }

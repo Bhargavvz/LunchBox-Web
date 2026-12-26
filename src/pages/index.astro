@@ -14,9 +14,9 @@ import Tiers from '~/components/sections/Tiers.astro';
 import Trio from '~/components/sections/Trio.astro';
 import { SERVICE_CITY } from '~/lib/brand';
 import { QUESTIONS } from '~/lib/questions';
-const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QUESTIONS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
+import { faqPage, service } from '~/lib/schema';
 ---
-<Base home title={`Priya LunchBox: home-cooked lunch, from your door to the school gate in ${SERVICE_CITY}`} description={`You cook lunch at home. A Priya LunchBox rider collects it and hands it over at your child’s school before the bell, and you follow it on the map. Starting in ${SERVICE_CITY}.`} schema={schema}>
+<Base home title={`Priya LunchBox: School Lunch Delivery in ${SERVICE_CITY}`} description={`You cook lunch at home. Our rider collects it and hands it over at your child’s school before the bell, and you follow it on a map. Starting in ${SERVICE_CITY}.`} schema={[service, faqPage(QUESTIONS)]}>
   <Hero /><Ticker /><Trio /><Journey /><Tiers /><Lid /><Privacy /><Riders /><Schools /><Control /><Questions /><Ask />
 </Base>
 <script>import '~/scripts/home';</script>
